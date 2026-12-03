@@ -77,6 +77,9 @@ const CONFIG = {
   CONFIRMATION_SUBJECT_EN: 'SSS call \u00B7 Confirmation',
   REPLY_TO: 'hamza@sss.marketing',
   ORG_NAME: 'SSS Marketing',
+  // Google audit reports (sendaudit action) go out from this send-as alias of hamza@.
+  AUDIT_FROM: 'audit@sss.marketing',
+  AUDIT_FROM_NAME: 'SSS Marketing — Audit Google',
   ORG_SIGNATURE_FR: 'Hamza \u00B7 SSS Marketing',
   ORG_SIGNATURE_EN: 'Hamza \u00B7 SSS Marketing',
 
@@ -119,6 +122,7 @@ function doPost(e) {
     const action = String(body.action || '').toLowerCase();
     Logger.log('doPost action=' + action + ' from=' + (body.email || '(no email)'));
     if (action === 'book') return jsonOut_(book_(body));
+    if (action === 'sendaudit') return jsonOut_(sendAudit_(body));
     return jsonOut_({ error: 'unknown_action', action: action });
   } catch (err) {
     Logger.log('doPost error: ' + (err && err.stack || err));
@@ -426,6 +430,37 @@ function book_(body) {
 }
 
 /* ────────────────── Event creation helpers ────────────────── */
+
+/**
+ * sendaudit: sends one Google audit report, called only by the gaudit-admin
+ * Supabase function after Hamza clicks Send. Guarded by the Script Property
+ * AUDIT_SEND_SECRET. Sends from the audit@ alias (Gmail "Send mail as").
+ */
+function sendAudit_(body) {
+  const secret = PropertiesService.getScriptProperties().getProperty('AUDIT_SEND_SECRET');
+  if (!secret || String(body.secret || '') !== secret) return { error: 'forbidden' };
+  const to = String(body.to || '').trim();
+  const subject = String(body.subject || '').trim();
+  const html = String(body.html || '');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(to) || !subject || !html) return { error: 'invalid_input' };
+  const aliases = GmailApp.getAliases() || [];
+  if (aliases.map(function (a) { return String(a).toLowerCase(); }).indexOf(CONFIG.AUDIT_FROM) === -1) {
+    return { error: 'send_failed', detail: 'alias_missing' };
+  }
+  try {
+    GmailApp.sendEmail(to, subject, '', {
+      htmlBody: html,
+      from: CONFIG.AUDIT_FROM,
+      name: CONFIG.AUDIT_FROM_NAME,
+      replyTo: CONFIG.AUDIT_FROM,
+    });
+  } catch (e) {
+    Logger.log('sendAudit_ failed: ' + (e && e.stack || e));
+    return { error: 'send_failed', detail: String(e && e.message || e) };
+  }
+  Logger.log('Audit report sent to ' + to);
+  return { ok: true };
+}
 
 function resolveCalendar_() {
   const id = CONFIG.CALENDAR_ID;
