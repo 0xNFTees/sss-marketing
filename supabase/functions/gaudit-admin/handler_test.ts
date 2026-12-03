@@ -142,3 +142,23 @@ Deno.test("send reads the stage of the report's own lead even when the lead has 
   await call(deps, "tok-admin", { action: "send", id });
   eq(db.leads[0].stage, "talking");
 });
+
+Deno.test("FIX#3 override action marks a finding not checked and re-renders", async () => {
+  const { deps, db, id } = await seeded();
+  const r = await call(deps, "tok-admin", { action: "override", id, key: "website.cdcp", notChecked: true });
+  eq(r.status, 200);
+  eq(db.reports[0].data.notChecked, ["website.cdcp"]);
+  ok(r.body.html.includes("Page RCSD : non vérifiée"));
+  const g = await call(deps, "tok-admin", { action: "get", id });
+  ok(g.body.findings.some((f: { key: string; severity: string }) => f.key === "website.cdcp.unknown"));
+  const back = await call(deps, "tok-admin", { action: "override", id, key: "website.cdcp", notChecked: false });
+  eq(db.reports[0].data.notChecked, []); ok(!back.body.html.includes("Page RCSD : non vérifiée"));
+  eq((await call(deps, "tok-admin", { action: "override", id, key: "bogus", notChecked: true })).status, 400);
+});
+
+Deno.test("FIX send passes the report id so Apps Script can refuse a duplicate", async () => {
+  const { deps, id, sends } = await seeded();
+  await call(deps, "tok-admin", { action: "send", id });
+  // deno-lint-ignore no-explicit-any
+  eq((sends[0] as any).reportId, id);
+});

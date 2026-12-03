@@ -2,7 +2,7 @@
 import { assembleAudit, BOOKING_URL, type Ctx, type Env, loadClinic, loadSite, loadSpeed } from "../_shared/audit/assemble.ts";
 import type { AuditDb } from "../_shared/audit/db.ts";
 import { upsertAuditLead } from "../_shared/audit/leads.ts";
-import { checkAndHit, hashIp } from "../_shared/audit/limits.ts";
+import { checkAndHit, hashIp, underLimit } from "../_shared/audit/limits.ts";
 import { searchClinics } from "../_shared/audit/places.ts";
 import { renderReportHtml, speedLine, teaser } from "../_shared/audit/report.ts";
 
@@ -86,7 +86,7 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
       if (!placeId || !EMAIL.test(email) || !firstName || !role) return json(req, { error: "invalid_input" }, 400);
       const cache = await deps.db.getCache(placeId);
       if (!cache) return json(req, { error: "not_found" }, 404);
-      if (!(await checkAndHit(deps.db, ipHash, "request", deps.now()))) return json(req, { error: "rate_limited" }, 429);
+      if (!(await underLimit(deps.db, ipHash, "request", deps.now()))) return json(req, { error: "rate_limited" }, 429);
       const loaded = await loadClinic(ctx, placeId);
       if (!loaded) return json(req, { error: "not_found" }, 404);
       const today = deps.now().toISOString().slice(0, 10);
@@ -98,6 +98,7 @@ export async function handler(req: Request, deps: Deps): Promise<Response> {
       let reportId: string;
       if (existing) { reportId = existing.id; await deps.db.updateReport(reportId, base); }
       else reportId = await deps.db.insertReport({ ...base, data: { clinic: loaded.clinic } });
+      await deps.db.addHit("request", ipHash); // only once the request is safely stored
 
       deps.waitUntil((async () => {
         try {

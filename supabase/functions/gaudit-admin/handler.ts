@@ -2,7 +2,7 @@
 import { assembleAudit, BOOKING_URL, type Ctx, type Env } from "../_shared/audit/assemble.ts";
 import type { AuditDb, ReportRow } from "../_shared/audit/db.ts";
 import { parseAddress } from "../_shared/audit/leads.ts";
-import { type AuditData, renderReportHtml, subjectLine } from "../_shared/audit/report.ts";
+import { type AuditData, buildFindings, OVERRIDABLE, renderReportHtml, subjectLine } from "../_shared/audit/report.ts";
 
 export type AdminDeps = {
   db: AuditDb; fetch: typeof fetch; now: () => Date; pollMs?: number;
@@ -60,7 +60,23 @@ export async function handler(req: Request, deps: AdminDeps): Promise<Response> 
     const r = typeof b.id === "string" ? await deps.db.getReport(b.id) : null;
     if (!r) return json(req, { error: "not_found" }, 404);
 
-    if (b.action === "get") return json(req, { report: r });
+    if (b.action === "get") {
+      const findings = isComplete(r.data) ? buildFindings(r.data, deps.now()).map((f) => ({ key: f.key, severity: f.severity, section: f.section })) : [];
+      return json(req, { report: r, findings, overridable: OVERRIDABLE });
+    }
+
+    if (b.action === "override") {
+      if (r.status !== "draft") return json(req, { error: "already_sent" }, 409);
+      if (!isComplete(r.data)) return json(req, { error: "not_ready" }, 409);
+      const key = String(b.key || "");
+      if (!(OVERRIDABLE as readonly string[]).includes(key)) return json(req, { error: "invalid_input" }, 400);
+      const set = new Set<string>(r.data.notChecked || []);
+      if (b.notChecked === true) set.add(key); else set.delete(key);
+      const data: AuditData = { ...r.data, notChecked: [...set] };
+      const html = render(r, data, r.personal_note, deps.now());
+      await deps.db.updateReport(r.id, { data, html });
+      return json(req, { html, findings: buildFindings(data, deps.now()).map((f) => ({ key: f.key, severity: f.severity, section: f.section })) });
+    }
 
     if (b.action === "note") {
       if (r.status !== "draft") return json(req, { error: "already_sent" }, 409);
@@ -73,7 +89,8 @@ export async function handler(req: Request, deps: AdminDeps): Promise<Response> 
 
     if (b.action === "rerun") {
       if (r.status !== "draft") return json(req, { error: "already_sent" }, 409);
-      const data = await assembleAudit(ctx, r.place_id, r.lang, { forceRanking: true });
+      const fresh = await assembleAudit(ctx, r.place_id, r.lang, { forceRanking: true });
+      const data: AuditData = { ...fresh, notChecked: isComplete(r.data) ? r.data.notChecked || [] : [] };
       const ranking_status = data.ranking.status === "ok" ? "ok" : "unavailable";
       const html = render(r, data, r.personal_note, deps.now());
       await deps.db.updateReport(r.id, { data, html, ranking_status });
@@ -87,10 +104,11 @@ export async function handler(req: Request, deps: AdminDeps): Promise<Response> 
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          action: "sendaudit", secret: deps.env.AUDIT_SEND_SECRET, to: r.email,
+          action: "sendaudit", secret: deps.env.AUDIT_SEND_SECRET, reportId: r.id, to: r.email,
           subject: subjectLine(r.data, r.lang), html: r.html,
         }),
         redirect: "follow",
+        signal: AbortSignal.timeout(60_000),
       });
       // deno-lint-ignore no-explicit-any
       let out: any = null;

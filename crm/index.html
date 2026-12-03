@@ -444,7 +444,7 @@ var state={
   p:{q:'',stage:'open',owner:'',type:'',prov:'',seq:'',flag:'',mode:'list',limit:100,sel:{}},
   d:{prov:'QC',q:'',email:false,phone:false,web:false,indep:true,noOrtho:true,spec:'all',hideIn:true,limit:150,sel:{}},
   open:null,dr:{},call:null,syncing:null,drafting:false,
-  audits:{draft:[],sent:[],tab:'draft',open:null,report:null,busy:''}};
+  audits:{draft:[],sent:[],tab:'draft',open:null,report:null,busy:'',findings:[],overridable:[],off:[]}};
 var db=null,sb=null,sample=null,mcp=null;
 var downloads={save:function(o){try{var b=new Blob([o.data],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);return Promise.resolve({status:'saved'});}catch(e){return Promise.reject({code:'unavailable'});}}};
 function isAdmin(){return state.role==='admin';}
@@ -1698,6 +1698,7 @@ document.addEventListener('click',function(e){
     case 'audit-rerun': auditRerun();break;
     case 'audit-send': auditSendAsk();break;
     case 'audit-send-go': auditSendGo();break;
+    case 'audit-override': auditOverride(t.dataset.key,t.dataset.v==='1');break;
     case 'team-create': teamCreate();break;
     case 'team-reset': teamReset(t.dataset.id);break;
     case 'team-toggle': teamUpdate(t.dataset.id,{active:t.dataset.v==='1'});break;
@@ -2006,6 +2007,26 @@ function loadAudits(){
     state.audits.draft=r[0].reports||[];state.audits.sent=r[1].reports||[];
   },function(){/* audits are optional: never block the CRM */});
 }
+var AUDIT_FINDING_LABEL={'maps':'Maps position','profile.hours':'Opening hours','profile.photos':'Profile photos','profile.website':'Website link on Google','reviews.count':'Review count','reviews.recent':'Latest review','website.speed':'Mobile speed','website.booking':'Online booking','website.cdcp':'CDCP page','website.nap':'Phone number match'};
+function auditBase(k){return k.indexOf('maps.')===0?'maps':k.split('.').slice(0,2).join('.');}
+function auditFindingsHtml(){
+  var a=state.audits,rows=[],seen={};
+  (a.findings||[]).forEach(function(f){
+    var b=auditBase(f.key);if(seen[b]||(a.overridable||[]).indexOf(b)<0)return;
+    var off=(a.off||[]).indexOf(b)>=0;
+    if(off){seen[b]=1;rows.push('<div class="row-actions" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span><span class="tag">Not checked</span> '+esc(AUDIT_FINDING_LABEL[b]||b)+'</span><button type="button" class="btn small ghost" data-act="audit-override" data-key="'+esc(b)+'" data-v="0">Put it back</button></div>');}
+    else if(f.severity==='gap'){seen[b]=1;rows.push('<div class="row-actions" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span><span class="tag warn">To improve</span> '+esc(AUDIT_FINDING_LABEL[b]||b)+'</span><button type="button" class="btn small ghost" data-act="audit-override" data-key="'+esc(b)+'" data-v="1">Mark not checked</button></div>');}
+  });
+  return rows.length?'<div style="margin:0 0 14px"><p class="faint" style="font-size:13px;margin:0 0 4px">Wrong finding? Mark it “not checked” and it leaves the report and the next steps.</p>'+rows.join('')+'</div>':'';
+}
+function auditOverride(key,on){
+  var a=state.audits;a.busy='Updating the report…';renderAudits();
+  gauditCall({action:'override',id:a.open,key:key,notChecked:on}).then(function(j){
+    a.report.html=j.html;a.findings=j.findings||a.findings;
+    a.off=(a.off||[]).filter(function(x){return x!==key;});if(on)a.off.push(key);
+    a.busy='';renderAudits();
+  },function(){a.busy='';renderAudits();toast('That change did not save.');});
+}
 var AUDIT_RANK={ok:['ok','Ranking in'],unavailable:['warn','No ranking: re-run'],pending:['','Preparing…']};
 function auditRow(r){
   var rk=AUDIT_RANK[r.ranking_status]||AUDIT_RANK.pending;
@@ -2029,7 +2050,7 @@ function renderAudits(){
       h+='<label class="f" style="display:block;margin-bottom:10px">Personal line at the top of the report (optional)<textarea id="auditNote" rows="2" style="width:100%">'+esc(r.personal_note||'')+'</textarea></label>'+
         '<div class="row-actions" style="margin-bottom:14px"><button type="button" class="btn small" data-act="audit-note"'+(a.busy?' disabled':'')+'>Save the line</button>'+
         '<button type="button" class="btn small" data-act="audit-rerun"'+(a.busy?' disabled':'')+'>'+ic('i-refresh')+'Re-run the ranking</button>'+
-        '<span class="spacer"></span><button type="button" class="btn primary" data-act="audit-send"'+(a.busy||!r.html?' disabled':'')+'>'+ic('i-mail')+'Send to '+esc(r.email)+'</button></div>';
+        '<span class="spacer"></span><button type="button" class="btn primary" data-act="audit-send"'+(a.busy||!r.html?' disabled':'')+'>'+ic('i-mail')+'Send to '+esc(r.email)+'</button></div>'+auditFindingsHtml();
     }
     h+=(a.busy?'<p class="faint" style="font-size:13px;margin:0 0 8px">'+esc(a.busy)+'</p>':'')+
       (r.html?'<iframe class="audit-frame" sandbox="" title="Report preview" srcdoc="'+esc(r.html)+'" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>':'<p class="empty">The report is still being prepared. Refresh in a minute.</p>')+'</div>';
@@ -2041,7 +2062,7 @@ function renderAudits(){
 }
 function auditOpen(id){
   state.audits.open=id;state.audits.report=null;state.audits.busy='Loading…';renderAudits();
-  gauditCall({action:'get',id:id}).then(function(j){state.audits.report=j.report;state.audits.busy='';render();},function(){state.audits.open=null;state.audits.busy='';toast('That report did not load.');render();});
+  gauditCall({action:'get',id:id}).then(function(j){var a=state.audits;a.report=j.report;a.findings=j.findings||[];a.overridable=j.overridable||[];a.off=((j.report.data&&j.report.data.notChecked)||[]).slice();a.busy='';render();},function(){state.audits.open=null;state.audits.busy='';toast('That report did not load.');render();});
 }
 function auditNote(){
   var a=state.audits,note=($('#auditNote')||{}).value||'';

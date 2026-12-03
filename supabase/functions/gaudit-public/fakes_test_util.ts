@@ -19,7 +19,7 @@ export class FakeDb implements AuditDb {
   putCache(p: string, v: CachePayload) { this.cache.set(p, structuredClone(v)); return Promise.resolve(); }
   getLead(id: string) { return Promise.resolve(this.leads.find((l) => l.id === id) || null); }
   findLeadByEmail(e: string) { return Promise.resolve(this.leads.find((l) => String(l.email).toLowerCase() === e.toLowerCase()) || null); }
-  findLeadByDomain(d: string) { return Promise.resolve(this.leads.find((l) => String(l.web || "").toLowerCase().includes(d)) || null); }
+  findLeadsByDomain(d: string) { return Promise.resolve(this.leads.filter((l) => String(l.web || "").toLowerCase().includes(d))); }
   nextLeadId() { this.seq++; return Promise.resolve("L-" + String(this.seq).padStart(3, "0")); }
   insertLead(r: LeadRow) { this.writes++; this.leads.push({ ...r }); return Promise.resolve(); }
   updateLead(id: string, p: Record<string, unknown>) { this.writes++; Object.assign(this.leads.find((l) => l.id === id)!, p); return Promise.resolve(); }

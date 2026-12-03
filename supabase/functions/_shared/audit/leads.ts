@@ -24,13 +24,32 @@ export function domainOf(url: string | null | undefined): string | null {
   }
 }
 
+// Hosts shared by many clinics: a website on one of these says nothing about which clinic it is.
+const SHARED_HOSTS = [
+  "facebook.com", "instagram.com", "linktr.ee", "sites.google.com", "business.site", "wixsite.com", "square.site",
+  "dentalcorp.ca", "123dentist.com", "dentistry.ca", "gorendezvous.com", "janeapp.com", "dentitek.ca", "yelp.ca", "yelp.com",
+];
+const isShared = (d: string) => SHARED_HOSTS.some((h) => d === h || d.endsWith("." + h));
+
+/** Exact-hostname match on the clinic's website, only when the lead isn't someone else's. */
+async function findByClinicDomain(db: AuditDb, domain: string, email: string): Promise<LeadRow | null> {
+  if (isShared(domain)) return null;
+  const emailDomain = email.split("@")[1] || "";
+  for (const l of await db.findLeadsByDomain(domain)) {
+    if (domainOf(String(l.web || "")) !== domain) continue;
+    const le = String(l.email || "").trim().toLowerCase();
+    if (!le || le === email || le.split("@")[1] === domain || (emailDomain === domain && le.split("@")[1] === emailDomain)) return l;
+  }
+  return null;
+}
+
 export async function upsertAuditLead(db: AuditDb, i: LeadInput): Promise<string> {
   const email = i.email.trim().toLowerCase();
   const consent = i.updatesOptIn ? "express" : "inquiry";
   const proof = `Requested the free Google audit on sss.marketing/audit, ${i.today}` + (i.updatesOptIn ? " (ticked: SSS updates)" : "");
   const note = `${i.today}: requested the Google audit (${i.lang.toUpperCase()}) as ${ROLE_LABEL[i.role]}, ${email}.`;
   const domain = domainOf(i.clinic.website);
-  const existing = (await db.findLeadByEmail(email)) || (domain ? await db.findLeadByDomain(domain) : null);
+  const existing = (await db.findLeadByEmail(email)) || (domain ? await findByClinicDomain(db, domain, email) : null);
   const { city, prov } = parseAddress(i.clinic.address);
 
   if (existing) {

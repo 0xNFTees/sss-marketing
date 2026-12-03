@@ -106,9 +106,9 @@ Deno.test("speed thresholds: >4 s gap, <=2.5 s ok, null unknown", () => {
   eq(sp(3.2).key, "website.speed.mid");
 });
 
-Deno.test("reviews older than 30 days are a gap", () => {
+Deno.test("reviews: an old highlighted review is 'unknown' (not proof), a fresh one is ok", () => {
   const r = buildFindings(data(), NOW).find((x) => x.key.startsWith("reviews.recent"))!;
-  eq(r.severity, "gap"); eq(r.values.days, 41);
+  eq(r.severity, "unknown"); eq(r.key, "reviews.recent.old"); eq(r.values.days, 41);
   const fresh = buildFindings(data({ clinic: place({ latestReviewAt: "2026-11-25T00:00:00Z" }) }), NOW).find((x) => x.key.startsWith("reviews.recent"))!;
   eq(fresh.severity, "ok");
 });
@@ -124,4 +124,36 @@ Deno.test("teaser gives Google lines first, in the requested language", () => {
   ok(t[0].text.includes("4.3"));
   ok(t.some((l) => l.key === "teaser.booking" && l.severity === "gap"));
   ok(teaser(data(), "fr", NOW)[0].text.includes("4,3"));
+});
+
+// ---- final-review fixes ----
+Deno.test("FIX#2 an old 'latest' review is not asserted as a gap", () => {
+  const r = buildFindings(data(), NOW).find((x) => x.key.startsWith("reviews.recent"))!;
+  eq(r.severity, "unknown");
+  ok(!topGaps(buildFindings(data(), NOW)).some((x) => x.key.startsWith("reviews.recent")));
+  const html = renderReportHtml(data(), "fr", "", "https://x", NOW);
+  ok(html.includes("met de l&#39;avant") || html.includes("met en avant"));
+  const t = teaser(data(), "fr", NOW).find((l) => l.key === "teaser.recent")!;
+  eq(t.severity, "unknown");
+});
+
+Deno.test("FIX#3 CDCP/booking gaps are hedged, never absolute", () => {
+  const html = renderReportHtml(data(), "fr", "", "https://x", NOW);
+  ok(!html.includes("ne peut pas ressortir"));
+  ok(html.includes("Nous n&#39;avons pas trouvé de page RCSD"));
+});
+
+Deno.test("FIX#3 admin override marks a finding not checked", () => {
+  const d = { ...data(), notChecked: ["website.cdcp", "website.speed"] };
+  const f = buildFindings(d, NOW);
+  eq(f.find((x) => x.key.startsWith("website.cdcp"))!.severity, "unknown");
+  eq(f.find((x) => x.key.startsWith("website.speed"))!.severity, "unknown");
+  ok(!topGaps(f).some((x) => x.key.startsWith("website.cdcp")));
+});
+
+Deno.test("FIX a clinic with no reviews is not told it is rated 0", () => {
+  const d = data({ clinic: place({ reviewCount: 0, rating: null, latestReviewAt: null }) });
+  const html = renderReportHtml(d, "fr", "", "https://x", NOW);
+  ok(!html.includes("note de 0"));
+  ok(html.includes("aucun avis"));
 });

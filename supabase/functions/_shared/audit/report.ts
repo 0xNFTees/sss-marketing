@@ -13,7 +13,16 @@ export type AuditData = {
   site: SiteScan;
   speed: { lcpSeconds: number } | null;
   query: string;
+  /** Findings the admin marked "not checked" (base keys such as "website.cdcp" or "maps"). */
+  notChecked?: string[];
 };
+export const OVERRIDABLE = [
+  "maps", "profile.hours", "profile.photos", "profile.website", "reviews.count", "reviews.recent",
+  "website.speed", "website.booking", "website.cdcp", "website.nap",
+] as const;
+export function baseKey(key: string): string {
+  return key.startsWith("maps.") ? "maps" : key.split(".").slice(0, 2).join(".");
+}
 export type Severity = "gap" | "ok" | "unknown";
 export type Section = "maps" | "profile" | "reviews" | "ads" | "website";
 export type Finding = { section: Section; key: string; severity: Severity; values: Record<string, string | number> };
@@ -70,7 +79,9 @@ export function buildFindings(d: AuditData, now: Date = new Date()): Finding[] {
   // Reviews
   const med = median(competitorCounts(d));
   const rating = c.rating ?? 0;
-  if (med === null) {
+  if (c.reviewCount === 0) {
+    out.push({ section: "reviews", key: "reviews.count.none", severity: "gap", values: {} });
+  } else if (med === null) {
     out.push({ section: "reviews", key: "reviews.count.unknown", severity: "unknown", values: { count: c.reviewCount, rating } });
   } else {
     const below = c.reviewCount < med;
@@ -80,11 +91,13 @@ export function buildFindings(d: AuditData, now: Date = new Date()): Finding[] {
     });
   }
   const days = daysSince(c.latestReviewAt, now);
+  // Places returns a few "most relevant" reviews, not the newest: an old date here is not proof of a slow pace.
   if (days === null) {
-    out.push({ section: "reviews", key: "reviews.recent.unknown", severity: c.reviewCount === 0 ? "gap" : "unknown", values: {} });
+    out.push({ section: "reviews", key: "reviews.recent.unknown", severity: "unknown", values: {} });
+  } else if (days > REVIEW_STALE_DAYS) {
+    out.push({ section: "reviews", key: "reviews.recent.old", severity: "unknown", values: { days } });
   } else {
-    const stale = days > REVIEW_STALE_DAYS;
-    out.push({ section: "reviews", key: stale ? "reviews.recent.gap" : "reviews.recent.ok", severity: stale ? "gap" : "ok", values: { days } });
+    out.push({ section: "reviews", key: "reviews.recent.ok", severity: "ok", values: { days } });
   }
 
   // Ads (not measured in v1)
@@ -109,7 +122,12 @@ export function buildFindings(d: AuditData, now: Date = new Date()): Finding[] {
     section: "website", key: `website.nap.${nap === "match" ? "ok" : nap === "mismatch" ? "gap" : "unknown"}`,
     severity: nap === "match" ? "ok" : nap === "mismatch" ? "gap" : "unknown", values: {},
   });
-  return out;
+  const off = new Set(d.notChecked || []);
+  return off.size ? out.map((f) => {
+    const b = baseKey(f.key);
+    if (!off.has(b)) return f;
+    return { section: f.section, key: b === "maps" ? "maps.unavailable" : `${b}.unknown`, severity: "unknown" as const, values: {} };
+  }) : out;
 }
 
 export function topGaps(f: Finding[]): Finding[] {
@@ -153,7 +171,8 @@ export function teaser(d: Pick<AuditData, "clinic" | "site">, lang: Lang, now: D
   else t("teaser.rating.none", "gap");
   const days = daysSince(c.latestReviewAt, now);
   if (days === null) t("teaser.recent.unknown", "unknown");
-  else lines.push({ key: "teaser.recent", severity: days > REVIEW_STALE_DAYS ? "gap" : "ok", text: fill(TEASER["teaser.recent"][lang], { days: String(days) }) });
+  else if (days > REVIEW_STALE_DAYS) lines.push({ key: "teaser.recent", severity: "unknown", text: fill(TEASER["teaser.recent.old"][lang], { days: String(days) }) });
+  else lines.push({ key: "teaser.recent", severity: "ok", text: fill(TEASER["teaser.recent"][lang], { days: String(days) }) });
   for (const k of ["booking", "cdcp"] as const) {
     const det = d.site.reachable ? d.site[k] : null;
     if (!det) t(`teaser.${k}.unknown`, "unknown");

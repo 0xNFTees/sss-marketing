@@ -69,7 +69,15 @@ def setup(b, who, send_result=None):
         if a == "get":
             r = next((x for x in state["drafts"] + state["sent"] if x["id"] == body["id"]), None)
             html = "<html><body><h1>Votre audit Google</h1>" + ("<p>" + state["note"] + "</p>" if state["note"] else "") + "<h2>Votre position dans Google Maps</h2></body></html>"
-            return route.fulfill(status=200, headers=hdr, body=json.dumps({"report": dict(r, html=html, personal_note=state["note"])}))
+            return route.fulfill(status=200, headers=hdr, body=json.dumps({"report": dict(r, html=html, personal_note=state["note"]),
+                "findings": [{"key": "website.cdcp.gap", "severity": "gap", "section": "website"}, {"key": "website.booking.gap", "severity": "gap", "section": "website"},
+                             {"key": "profile.hours.ok", "severity": "ok", "section": "profile"}],
+                "overridable": ["maps", "website.cdcp", "website.booking", "profile.hours"]}))
+        if a == "override":
+            on = body.get("notChecked")
+            return route.fulfill(status=200, headers=hdr, body=json.dumps({"html": "<html><body><p>Page RCSD : non vérifiée.</p></body></html>" if on else "<html><body><p>RCSD gap</p></body></html>",
+                "findings": [{"key": "website.cdcp.unknown" if on else "website.cdcp.gap", "severity": "unknown" if on else "gap", "section": "website"},
+                             {"key": "website.booking.gap", "severity": "gap", "section": "website"}, {"key": "profile.hours.ok", "severity": "ok", "section": "profile"}]}))
         if a == "note":
             state["note"] = body.get("note", "")
             return route.fulfill(status=200, headers=hdr, body=json.dumps({"html": "<html><body><p>" + state["note"] + "</p><h2>Votre position dans Google Maps</h2></body></html>"}))
@@ -120,6 +128,12 @@ with sync_playwright() as p:
     srcdoc = pg.evaluate("()=>document.querySelector('iframe.audit-frame').srcdoc")
     ok("admin: iframe holds the report html", "Votre position dans Google Maps" in srcdoc)
 
+    ok("admin: each 'to improve' finding has a 'mark not checked' control", pg.locator("[data-act=audit-override]").count() == 2)
+    pg.click("[data-act=audit-override][data-key='website.cdcp']"); pg.wait_for_timeout(400)
+    ov = [c for c in st["calls"] if c.get("action") == "override"]
+    ok("admin: override sent for website.cdcp", len(ov) == 1 and ov[0].get("key") == "website.cdcp" and ov[0].get("notChecked") is True, ov)
+    ok("admin: preview refreshed after override", "non vérifiée" in pg.evaluate("()=>document.querySelector('iframe.audit-frame').srcdoc"))
+    ok("admin: overridden finding can be restored", pg.locator("[data-act=audit-override][data-key='website.cdcp'][data-v='0']").count() == 1)
     pg.fill("#auditNote", "Bonjour Marie, voici votre audit.")
     pg.click("[data-act=audit-note]"); pg.wait_for_timeout(400)
     ok("admin: note saved through gaudit-admin", any(c.get("action") == "note" and c.get("note") == "Bonjour Marie, voici votre audit." for c in st["calls"]))

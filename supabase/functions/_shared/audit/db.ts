@@ -29,7 +29,8 @@ export interface AuditDb {
   putCache(placeId: string, payload: CachePayload): Promise<void>;
   getLead(id: string): Promise<LeadRow | null>;
   findLeadByEmail(email: string): Promise<LeadRow | null>;
-  findLeadByDomain(domain: string): Promise<LeadRow | null>;
+  /** Leads whose website contains the domain (candidates; caller checks exact hostname). */
+  findLeadsByDomain(domain: string): Promise<LeadRow[]>;
   nextLeadId(): Promise<string>;
   insertLead(row: LeadRow): Promise<void>;
   updateLead(id: string, patch: Record<string, unknown>): Promise<void>;
@@ -74,9 +75,9 @@ export function supabaseDb(sb: SB): AuditDb {
       const d = must(await sb.from("crm_leads").select("*").ilike("email", email).limit(1), "findLeadByEmail");
       return d && d[0] ? d[0] : null;
     },
-    async findLeadByDomain(domain) {
-      const d = must(await sb.from("crm_leads").select("*").ilike("web", `%${domain}%`).limit(1), "findLeadByDomain");
-      return d && d[0] ? d[0] : null;
+    async findLeadsByDomain(domain) {
+      const safe = domain.replace(/[%_\\]/g, (c) => "\\" + c);
+      return must(await sb.from("crm_leads").select("*").ilike("web", `%${safe}%`).limit(25), "findLeadsByDomain") || [];
     },
     async nextLeadId() { return must(await sb.rpc("gaudit_next_lead_id"), "nextLeadId") as string; },
     async insertLead(row) { must(await sb.from("crm_leads").insert(row), "insertLead"); },

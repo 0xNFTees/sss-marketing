@@ -182,3 +182,46 @@ Deno.test("unknown action is a 400", async () => {
   const { deps } = setup();
   eq((await call(deps, { action: "nope" })).status, 400);
 });
+
+// ---- final-review fixes ----
+Deno.test("FIX#1 domain match is exact: bigsmile.ca is not smile.ca", async () => {
+  const net = fakeNet();
+  const { deps, db } = setup(net);
+  db.leads.push({ id: "L-090", email: "", web: "https://www.notcliniquelacite.ca/", consent: "" });
+  await call(deps, { action: "lookup", name: "La Cité", city: "Montréal" });
+  await call(deps, REQ);
+  eq(db.leads.length, 2, "no merge into a lead whose domain only contains ours");
+});
+
+Deno.test("FIX#1 domain match skipped when the lead belongs to another email at another domain", async () => {
+  const { deps, db } = setup();
+  db.leads.push({ id: "L-091", email: "someone@gmail.com", web: "https://cliniquelacite.ca/", consent: "" });
+  await call(deps, { action: "lookup", name: "La Cité", city: "Montréal" });
+  await call(deps, REQ);
+  eq(db.leads.length, 2);
+});
+
+Deno.test("FIX#1 domain match allowed when the lead's email is at the clinic's domain", async () => {
+  const { deps, db } = setup();
+  db.leads.push({ id: "L-092", email: "info@cliniquelacite.ca", web: "https://cliniquelacite.ca/", consent: "" });
+  await call(deps, { action: "lookup", name: "La Cité", city: "Montréal" });
+  await call(deps, { ...REQ, email: "owner@cliniquelacite.ca" });
+  eq(db.leads.length, 1); eq(db.leads[0].id, "L-092");
+});
+
+Deno.test("FIX#4 global daily lookup cap applies across visitors", async () => {
+  const { deps, db } = setup();
+  for (let i = 0; i < 300; i++) db.hits.push({ kind: "lookup", ip_hash: "other" + i, at: now.toISOString() });
+  const r = await call(deps, { action: "lookup", name: "x", city: "y" }, "8.8.8.8");
+  eq(r.status, 429);
+});
+
+Deno.test("FIX a failed request does not lock the visitor out", async () => {
+  const { deps, db } = setup();
+  await call(deps, { action: "lookup", name: "La Cité", city: "Montréal" });
+  const orig = db.insertLead.bind(db);
+  db.insertLead = () => Promise.reject(new Error("db down"));
+  eq((await call(deps, REQ)).status, 502);
+  db.insertLead = orig;
+  eq((await call(deps, REQ)).status, 200, "retry allowed after a server failure");
+});

@@ -443,6 +443,10 @@ function sendAudit_(body) {
   const subject = String(body.subject || '').trim();
   const html = String(body.html || '');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(to) || !subject || !html) return { error: 'invalid_input' };
+  // A retry after a lost response must not email the clinic twice.
+  const reportId = String(body.reportId || '');
+  const cache = CacheService.getScriptCache();
+  if (reportId && cache.get('audit-sent-' + reportId)) return { ok: true, duplicate: true };
   const aliases = GmailApp.getAliases() || [];
   if (aliases.map(function (a) { return String(a).toLowerCase(); }).indexOf(CONFIG.AUDIT_FROM) === -1) {
     return { error: 'send_failed', detail: 'alias_missing' };
@@ -458,6 +462,7 @@ function sendAudit_(body) {
     Logger.log('sendAudit_ failed: ' + (e && e.stack || e));
     return { error: 'send_failed', detail: String(e && e.message || e) };
   }
+  if (reportId) cache.put('audit-sent-' + reportId, '1', 21600); // 6 h, the CacheService maximum
   Logger.log('Audit report sent to ' + to);
   return { ok: true };
 }

@@ -76,6 +76,9 @@ export const FINDING: Record<string, Copy> = {
     fr: "Votre fiche compte peu de photos ({photos}). Des photos récentes de la clinique et de l'équipe rendent la fiche plus complète et rassurent les nouveaux patients.",
     en: "Your profile has few photos ({photos}). Recent photos of the clinic and team make the profile more complete and reassure new patients.",
   },
+  "profile.hours.unknown": { fr: "Heures d'ouverture : non vérifiées.", en: "Opening hours: not checked." },
+  "profile.photos.unknown": { fr: "Photos de la fiche : non vérifiées.", en: "Profile photos: not checked." },
+  "profile.website.unknown": { fr: "Lien vers le site : non vérifié.", en: "Website link: not checked." },
   "profile.website.ok": { fr: "Votre site web est relié à votre fiche.", en: "Your website is linked to your profile." },
   "profile.website.gap": {
     fr: "Aucun site web n'est relié à votre fiche Google. C'est un des signaux que Google utilise pour classer les cliniques.",
@@ -100,6 +103,14 @@ export const FINDING: Record<string, Copy> = {
   "reviews.recent.gap": {
     fr: "Votre dernier avis date de {days} jours. Google tient compte de la fréquence des nouveaux avis.",
     en: "Your latest review is {days} days old. Google takes the pace of new reviews into account.",
+  },
+  "reviews.count.none": {
+    fr: "Votre fiche n'a encore aucun avis Google. Le nombre d'avis pèse dans le classement Maps, et les patients comparent les avis avant d'appeler.",
+    en: "Your profile has no Google reviews yet. Review count weighs on the Maps ranking, and patients compare reviews before calling.",
+  },
+  "reviews.recent.old": {
+    fr: "Parmi les avis que Google met en avant sur votre fiche, le plus récent date de {days} jours. Google tient compte de la fréquence des nouveaux avis : on vérifie le rythme réel avec vous lors de l'appel.",
+    en: "Among the reviews Google highlights on your profile, the newest is {days} days old. Google takes the pace of new reviews into account; we'll check the actual pace with you on the call.",
   },
   "reviews.recent.unknown": {
     fr: "Nous n'avons pas trouvé de date pour vos avis récents.",
@@ -139,8 +150,8 @@ export const FINDING: Record<string, Copy> = {
     en: "Your site covers the CDCP. Patients searching “CDCP dentist” on Google find an answer with you.",
   },
   "website.cdcp.gap": {
-    fr: "Votre site ne parle pas du RCSD. Des patients cherchent « dentiste RCSD » sur Google chaque jour, et votre site ne peut pas ressortir pour cette recherche.",
-    en: "Your site doesn't cover the CDCP. Patients search “CDCP dentist” on Google every day, and your site can't show up for that search.",
+    fr: "Nous n'avons pas trouvé de page RCSD depuis votre page d'accueil. Des patients cherchent « dentiste RCSD » sur Google, et une page claire sur le RCSD aide votre site à ressortir pour cette recherche.",
+    en: "We didn't find a CDCP page from your homepage. Patients search “CDCP dentist” on Google, and a clear CDCP page helps your site show up for that search.",
   },
   "website.cdcp.unknown": { fr: "Page RCSD : non vérifiée.", en: "CDCP page: not checked." },
   "website.nap.ok": {
@@ -162,7 +173,7 @@ export const NEXT: Record<string, Copy> = {
   "profile.photos.gap": { fr: "Ajouter des photos récentes à votre fiche.", en: "Add recent photos to your profile." },
   "profile.website.gap": { fr: "Relier votre site web à votre fiche Google.", en: "Link your website to your Google profile." },
   "reviews.count.gap": { fr: "Augmenter le nombre d'avis Google.", en: "Grow your number of Google reviews." },
-  "reviews.recent.gap": { fr: "Recevoir de nouveaux avis chaque semaine.", en: "Get new reviews every week." },
+  "reviews.count.none": { fr: "Obtenir vos premiers avis Google.", en: "Get your first Google reviews." },
   "website.speed.gap": { fr: "Accélérer votre site sur mobile.", en: "Speed up your site on mobile." },
   "website.booking.gap": { fr: "Ajouter la réservation en ligne à votre site.", en: "Add online booking to your site." },
   "website.cdcp.gap": { fr: "Ajouter une page RCSD à votre site.", en: "Add a CDCP page to your site." },
@@ -173,6 +184,7 @@ export const TEASER: Record<string, Copy> = {
   "teaser.rating": { fr: "Note Google : {rating} ★ ({count} avis)", en: "Google rating: {rating} ★ ({count} reviews)" },
   "teaser.rating.none": { fr: "Note Google : aucun avis pour l'instant", en: "Google rating: no reviews yet" },
   "teaser.recent": { fr: "Dernier avis : il y a {days} jours", en: "Latest review: {days} days ago" },
+  "teaser.recent.old": { fr: "Dernier avis mis en avant par Google : il y a {days} jours", en: "Latest review Google highlights: {days} days ago" },
   "teaser.recent.unknown": { fr: "Dernier avis : date inconnue", en: "Latest review: date unknown" },
   "teaser.booking.ok": { fr: "Réservation en ligne : trouvée", en: "Online booking: found" },
   "teaser.booking.gap": { fr: "Réservation en ligne : non trouvée sur la page d'accueil", en: "Online booking: not found on the homepage" },

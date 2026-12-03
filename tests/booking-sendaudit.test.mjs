@@ -7,6 +7,7 @@ import vm from "node:vm";
 
 function load({ aliases = ["audit@sss.marketing"], secret = "s3cret", sendThrows = false } = {}) {
   const sent = [];
+  const cache = new Map();
   const ctx = {
     Logger: { log() {} },
     ContentService: {
@@ -18,6 +19,7 @@ function load({ aliases = ["audit@sss.marketing"], secret = "s3cret", sendThrows
       getAliases: () => aliases,
       sendEmail: (to, subject, body, opts) => { if (sendThrows) throw new Error("quota"); sent.push({ to, subject, body, opts }); },
     },
+    CacheService: { getScriptCache: () => ({ get: (k) => cache.get(k) ?? null, put: (k, v) => { cache.set(k, v); } }) },
     MailApp: { sendEmail() {} }, CalendarApp: {}, Session: { getScriptTimeZone: () => "America/Toronto" },
     Utilities: { formatDate: () => "" },
   };
@@ -71,4 +73,14 @@ test("a Gmail failure is reported as send_failed", () => {
 test("booking action still routes (unchanged)", () => {
   const { post } = load();
   assert.notEqual(post({ action: "nope" }).error, undefined);
+});
+
+test("the same report id is sent only once (lost response, retry)", () => {
+  const { post, sent } = load();
+  assert.deepEqual(post({ ...OK, reportId: "r-1" }), { ok: true });
+  const again = post({ ...OK, reportId: "r-1" });
+  assert.equal(again.ok, true); assert.equal(again.duplicate, true);
+  assert.equal(sent.length, 1);
+  post({ ...OK, reportId: "r-2" });
+  assert.equal(sent.length, 2);
 });
