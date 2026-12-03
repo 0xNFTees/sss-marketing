@@ -1,0 +1,40 @@
+/* SSS — Google audit widget. Uses the site's tokens when present, with fallbacks for standalone use. */
+.ssa{--ssa-ink:var(--ink,#1c1812);--ssa-ink2:var(--ink-2,rgba(28,24,18,.74));--ssa-paper:var(--paper,#fefae0);--ssa-forest:var(--forest,#1b3b36);--ssa-rule:var(--rule,rgba(28,24,18,.16));
+  font-family:var(--body,'Hanken Grotesk',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif);color:var(--ssa-ink)}
+.ssa *{box-sizing:border-box}
+.ssa-step{display:block}
+.ssa-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ssa-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13px;letter-spacing:.02em;color:var(--ssa-ink2)}
+.ssa-field input,.ssa-field select{font:inherit;font-size:16px;color:var(--ssa-ink);background:#fff;border:1px solid var(--ssa-rule);border-radius:4px;padding:12px 12px;min-height:46px;width:100%}
+.ssa-field input:focus,.ssa-field select:focus{outline:2px solid var(--ssa-ink);outline-offset:1px}
+.ssa-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:15px;font-weight:600;color:var(--ssa-paper);background:var(--ssa-forest);border:0;border-radius:3px;padding:14px 20px;cursor:pointer;transition:background .2s}
+.ssa-btn:hover{background:var(--ssa-ink)}
+.ssa-btn:disabled{opacity:.6;cursor:progress}
+.ssa-q,.ssa-gate-title{font-family:var(--display,'Newsreader',Georgia,serif);font-size:22px;line-height:1.25;margin:0 0 14px;color:var(--ssa-ink)}
+.ssa-cands{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.ssa-cand{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border:1px solid var(--ssa-rule);border-radius:4px;cursor:pointer}
+.ssa-cand input{margin-top:4px;accent-color:var(--ssa-forest)}
+.ssa-cand b{display:block;font-weight:600;font-size:15px}
+.ssa-cand small{display:block;font-size:13px;color:var(--ssa-ink2);margin-top:2px}
+.ssa-hint{margin:0 0 18px;font-size:13px}
+.ssa-link{font:inherit;color:var(--ssa-ink);background:none;border:0;padding:0;border-bottom:1px solid var(--ssa-rule);cursor:pointer;text-align:left;text-decoration:none}
+.ssa-link:hover{border-bottom-color:var(--ssa-ink)}
+.ssa-lines{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--ssa-rule)}
+.ssa-line{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--ssa-rule);font-size:15px;line-height:1.45}
+.ssa-dot{flex:0 0 9px;height:9px;border-radius:50%;background:#b9b4a6;transform:translateY(-1px)}
+.ssa-line--ok .ssa-dot{background:#5f7d43}
+.ssa-line--gap .ssa-dot{background:#c3742f}
+.ssa-line--pending .ssa-dot{background:transparent;border:1.5px solid var(--ssa-ink2);animation:ssa-pulse 1.2s ease-in-out infinite}
+.ssa-line--pending .ssa-line-text{color:var(--ssa-ink2)}
+@keyframes ssa-pulse{50%{opacity:.3}}
+.ssa-gate{padding-top:22px;border-top:1px solid var(--ssa-ink)}
+.ssa-gate-lede{font-size:15px;line-height:1.55;color:var(--ssa-ink2);margin:0 0 18px;max-width:34em}
+.ssa-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ssa-ink2);margin:2px 0 16px;cursor:pointer}
+.ssa-check input{margin-top:3px;accent-color:var(--ssa-forest)}
+.ssa-privacy{font-size:12.5px;line-height:1.5;color:var(--ssa-ink2);margin:14px 0 0;max-width:34em}
+.ssa-error{font-size:14px;line-height:1.5;color:#7a3e10;background:#f6e3cf;border-radius:4px;padding:10px 12px;margin:0 0 14px}
+.ssa-error .ssa-link{color:#7a3e10;border-bottom-color:currentColor}
+.ssa-done{padding-top:22px;border-top:1px solid var(--ssa-ink);font-size:15px;line-height:1.55}
+.ssa-done p{margin:0 0 10px}
+@media (max-width:560px){.ssa-row{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){.ssa-line--pending .ssa-dot{animation:none}}

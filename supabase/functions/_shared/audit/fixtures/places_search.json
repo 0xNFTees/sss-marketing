@@ -1,0 +1,6 @@
+{"places":[
+ {"id":"ChIJ_cite","displayName":{"text":"Clinique Dentaire La Cité","languageCode":"fr"},"formattedAddress":"3575 Av. du Parc, Montréal, QC H2X 3P9, Canada"},
+ {"id":"ChIJ_cite2","displayName":{"text":"Centre dentaire La Cité","languageCode":"fr"},"formattedAddress":"10 Rue X, Laval, QC, Canada"},
+ {"id":"ChIJ_cite3","displayName":{"text":"La Cité Dentaire","languageCode":"fr"},"formattedAddress":"22 Boul Y, Longueuil, QC, Canada"},
+ {"id":"ChIJ_extra","displayName":{"text":"Extra","languageCode":"fr"},"formattedAddress":"Z"}
+]}
