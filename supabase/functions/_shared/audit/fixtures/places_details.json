@@ -1,0 +1,6 @@
+{"id":"ChIJ_cite","displayName":{"text":"Clinique Dentaire La Cité"},"formattedAddress":"3575 Av. du Parc, Montréal, QC H2X 3P9, Canada",
+ "location":{"latitude":45.5101,"longitude":-73.5765},"internationalPhoneNumber":"+1 514-555-0101","nationalPhoneNumber":"(514) 555-0101",
+ "websiteUri":"https://cliniquelacite.ca/","rating":4.3,"userRatingCount":132,
+ "regularOpeningHours":{"weekdayDescriptions":["lundi: 08:00–17:00"]},
+ "photos":[{"name":"a"},{"name":"b"},{"name":"c"}],"types":["dentist","health"],
+ "reviews":[{"publishTime":"2026-10-20T12:00:00Z"},{"publishTime":"2026-10-23T09:30:00Z"},{"publishTime":"2026-09-01T00:00:00Z"}]}
