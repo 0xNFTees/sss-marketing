@@ -58,3 +58,11 @@ create policy gaudit_reports_admin_update on public.gaudit_reports
                  where m.user_id = auth.uid() and m.active and m.role = 'admin'))
   with check (exists (select 1 from public.crm_members m
                  where m.user_id = auth.uid() and m.active and m.role = 'admin'));
+
+-- Next CRM lead id (L-###), callable by the edge functions' service role only.
+create or replace function public.gaudit_next_lead_id() returns text
+language sql security definer set search_path = public as $$
+  select 'L-' || lpad(nextval('crm_lead_seq')::text, 3, '0');
+$$;
+revoke all on function public.gaudit_next_lead_id() from public, anon, authenticated;
+grant execute on function public.gaudit_next_lead_id() to service_role;
