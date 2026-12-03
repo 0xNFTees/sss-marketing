@@ -17,6 +17,7 @@ export class FakeDb implements AuditDb {
   addHit(kind: HitKind, ip: string) { this.hits.push({ kind, ip_hash: ip, at: this.clock().toISOString() }); return Promise.resolve(); }
   getCache(p: string) { return Promise.resolve(this.cache.has(p) ? structuredClone(this.cache.get(p)!) : null); }
   putCache(p: string, v: CachePayload) { this.cache.set(p, structuredClone(v)); return Promise.resolve(); }
+  getLead(id: string) { return Promise.resolve(this.leads.find((l) => l.id === id) || null); }
   findLeadByEmail(e: string) { return Promise.resolve(this.leads.find((l) => String(l.email).toLowerCase() === e.toLowerCase()) || null); }
   findLeadByDomain(d: string) { return Promise.resolve(this.leads.find((l) => String(l.web || "").toLowerCase().includes(d)) || null); }
   nextLeadId() { this.seq++; return Promise.resolve("L-" + String(this.seq).padStart(3, "0")); }

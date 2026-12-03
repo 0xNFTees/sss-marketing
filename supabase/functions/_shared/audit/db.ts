@@ -27,6 +27,7 @@ export interface AuditDb {
   addHit(kind: HitKind, ipHash: string): Promise<void>;
   getCache(placeId: string): Promise<CachePayload | null>;
   putCache(placeId: string, payload: CachePayload): Promise<void>;
+  getLead(id: string): Promise<LeadRow | null>;
   findLeadByEmail(email: string): Promise<LeadRow | null>;
   findLeadByDomain(domain: string): Promise<LeadRow | null>;
   nextLeadId(): Promise<string>;
@@ -65,6 +66,9 @@ export function supabaseDb(sb: SB): AuditDb {
     },
     async putCache(placeId, payload) {
       must(await sb.from("gaudit_cache").upsert({ place_id: placeId, payload, fetched_at: new Date().toISOString() }), "putCache");
+    },
+    async getLead(id) {
+      return must(await sb.from("crm_leads").select("*").eq("id", id).maybeSingle(), "getLead");
     },
     async findLeadByEmail(email) {
       const d = must(await sb.from("crm_leads").select("*").ilike("email", email).limit(1), "findLeadByEmail");
