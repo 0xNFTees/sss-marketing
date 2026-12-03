@@ -434,7 +434,7 @@ var SIG={
 var FORWARD={FR:"Si c'est quelqu'un d'autre qui gère la clinique, transférez-lui simplement ce courriel.",EN:'If someone else runs the clinic, just forward this to them.'};
 var VIEWS=[
   {k:'today',l:'Today',icon:'i-sun'},{k:'pipeline',l:'Pipeline',icon:'i-list'},
-  {k:'directory',l:'Directory',icon:'i-db',manage:true},{k:'sequences',l:'Sequences',icon:'i-flow'},{k:'team',l:'Team',icon:'i-users',admin:true}];
+  {k:'directory',l:'Directory',icon:'i-db',manage:true},{k:'sequences',l:'Sequences',icon:'i-flow'},{k:'audits',l:'Audits',icon:'i-mail',admin:true},{k:'team',l:'Team',icon:'i-users',admin:true}];
 var SB_URL='https://pqdzoaaukavkuqwzhqev.supabase.co',SB_KEY='sb_publishable_LhjaVjWfg2gI1FLwduupaQ_Osx443-P';
 
 /* ================= state ================= */
@@ -443,7 +443,8 @@ var state={
   view:'today',todayWho:'me',
   p:{q:'',stage:'open',owner:'',type:'',prov:'',seq:'',flag:'',mode:'list',limit:100,sel:{}},
   d:{prov:'QC',q:'',email:false,phone:false,web:false,indep:true,noOrtho:true,spec:'all',hideIn:true,limit:150,sel:{}},
-  open:null,dr:{},call:null,syncing:null,drafting:false};
+  open:null,dr:{},call:null,syncing:null,drafting:false,
+  audits:{draft:[],sent:[],tab:'draft',open:null,report:null,busy:''}};
 var db=null,sb=null,sample=null,mcp=null;
 var downloads={save:function(o){try{var b=new Blob([o.data],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);return Promise.resolve({status:'saved'});}catch(e){return Promise.reject({code:'unavailable'});}}};
 function isAdmin(){return state.role==='admin';}
@@ -638,7 +639,7 @@ window.addEventListener('hashchange',fromHash);
 function dueMine(){return state.leads.filter(function(l){return isDue(l)&&((canManage()&&state.todayWho==='all')||l.owner===state.me);});}
 function renderNav(){
   var dueN=dueMine().length;
-  var counts={today:dueN,pipeline:count(state.leads,isOpen),directory:state.poolMeta?state.poolMeta.total:0,sequences:count(state.leads,function(l){return !!l.seq;})};
+  var counts={today:dueN,pipeline:count(state.leads,isOpen),directory:state.poolMeta?state.poolMeta.total:0,sequences:count(state.leads,function(l){return !!l.seq;}),audits:state.audits.draft.length};
   var h='',t='';
   VIEWS.forEach(function(v){
     if((v.admin&&!isAdmin())||(v.manage&&!canManage()))return;
@@ -667,6 +668,7 @@ function render(){
   else if(v==='pipeline')renderPipeline();
   else if(v==='directory')renderDirectory();
   else if(v==='sequences')renderSequences();
+  else if(v==='audits')renderAudits();
   else if(v==='team')renderTeam();
 }
 function head(eyebrow,title,sub,right){
@@ -1689,6 +1691,13 @@ document.addEventListener('click',function(e){
     case 'pw-open': openPw();break;
     case 'pw-save': savePw();break;
     case 'team-add': openTeamAdd();break;
+    case 'audit-tab': state.audits.tab=v;state.audits.open=null;state.audits.report=null;renderAudits();break;
+    case 'audit-open': auditOpen(t.dataset.id);break;
+    case 'audit-back': state.audits.open=null;state.audits.report=null;renderAudits();break;
+    case 'audit-note': auditNote();break;
+    case 'audit-rerun': auditRerun();break;
+    case 'audit-send': auditSendAsk();break;
+    case 'audit-send-go': auditSendGo();break;
     case 'team-create': teamCreate();break;
     case 'team-reset': teamReset(t.dataset.id);break;
     case 'team-toggle': teamUpdate(t.dataset.id,{active:t.dataset.v==='1'});break;
@@ -1919,6 +1928,7 @@ function loadAll(){
     fetchAll('crm_log','ts').then(function(rows){state.log=rows;}),
     sb.from('crm_config').select('k,v').then(function(r){sbErr(r);r.data.forEach(function(c){if(c.k==='sequences'&&c.v&&Array.isArray(c.v.list))state.seqs=JSON.parse(JSON.stringify(c.v.list));});}),
     loadMembers(),
+    isAdmin()?loadAudits():Promise.resolve(),
     canManage()?sb.rpc('crm_directory_counts').then(function(r){
       if(r.error||!r.data)return;var provs={},total=0;r.data.forEach(function(x){provs[x.prov]=+x.n;total+=+x.n;});state.poolMeta={provs:provs,total:total};
     }):Promise.resolve()
@@ -1979,6 +1989,85 @@ function savePw(){
   if(a.length<10){toast('Use at least 10 characters.');return;}
   if(a!==b){toast('The two passwords are different.');return;}
   sb.auth.updateUser({password:a}).then(function(r){if(r.error){toast('That did not save: '+r.error.message);return;}closeModal();toast('Password changed.');});
+}
+
+
+/* ================= AUDITS (admin) — Google audit drafts from sss.marketing/audit ================= */
+function gauditCall(body){
+  return sb.auth.getSession().then(function(r){
+    var tok=r.data&&r.data.session&&r.data.session.access_token;
+    return fetch(SB_URL+'/functions/v1/gaudit-admin',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok,'apikey':SB_KEY},body:JSON.stringify(body)})
+      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok||j.error)throw j;return j;});});
+  });
+}
+function loadAudits(){
+  if(!isAdmin())return Promise.resolve();
+  return Promise.all([gauditCall({action:'list',status:'draft'}),gauditCall({action:'list',status:'sent'})]).then(function(r){
+    state.audits.draft=r[0].reports||[];state.audits.sent=r[1].reports||[];
+  },function(){/* audits are optional: never block the CRM */});
+}
+var AUDIT_RANK={ok:['ok','Ranking in'],unavailable:['warn','No ranking: re-run'],pending:['','Preparing…']};
+function auditRow(r){
+  var rk=AUDIT_RANK[r.ranking_status]||AUDIT_RANK.pending;
+  var when=r.status==='sent'?'Sent '+String(r.sent_at||'').slice(0,10):'Requested '+String(r.created_at||'').slice(0,10);
+  return '<div class="team-row"><div><b style="font-weight:600">'+esc(r.clinic||'(clinic)')+'</b> <span class="tag">'+esc(String(r.lang||'').toUpperCase())+'</span>'+
+    '<div class="faint" style="font-size:13px">'+esc([r.city,r.first_name,r.email].filter(Boolean).join(' · '))+'</div></div>'+
+    '<div class="soft" style="font-size:13.5px">'+esc(when)+'</div>'+
+    '<div>'+(r.status==='draft'?'<span class="tag '+rk[0]+'">'+esc(rk[1])+'</span>':'')+'</div>'+
+    '<div class="row-actions" style="justify-content:flex-end"><button type="button" class="btn small'+(r.status==='draft'?' primary':'')+'" data-act="audit-open" data-id="'+esc(r.id)+'">Open</button></div></div>';
+}
+function renderAudits(){
+  if(!isAdmin()){$('#view').innerHTML='<p class="empty">Only admins review audit reports.</p>';return;}
+  var a=state.audits;
+  var tabs='<div class="seg" role="group" aria-label="Audit reports"><button type="button" data-act="audit-tab" data-v="draft" aria-pressed="'+(a.tab==='draft')+'">To send ('+a.draft.length+')</button><button type="button" data-act="audit-tab" data-v="sent" aria-pressed="'+(a.tab==='sent')+'">Sent</button></div>';
+  var h=head('Google audit','Audits','Reports requested on sss.marketing/audit. Read each one, add a personal line, then send it from audit@sss.marketing.',tabs);
+  if(a.open&&a.report){
+    var r=a.report,draft=r.status==='draft';
+    h+='<div class="card" style="padding:18px 18px 20px"><div class="row-actions" style="justify-content:space-between;margin-bottom:12px"><div><b style="font-weight:600">'+esc((r.data&&r.data.clinic&&r.data.clinic.name)||r.clinic||'')+'</b><div class="faint" style="font-size:13px">'+esc(r.first_name+' · '+r.email+' · '+String(r.lang||'').toUpperCase())+'</div></div>'+
+      '<button type="button" class="btn small ghost" data-act="audit-back">Back to the list</button></div>';
+    if(draft){
+      h+='<label class="f" style="display:block;margin-bottom:10px">Personal line at the top of the report (optional)<textarea id="auditNote" rows="2" style="width:100%">'+esc(r.personal_note||'')+'</textarea></label>'+
+        '<div class="row-actions" style="margin-bottom:14px"><button type="button" class="btn small" data-act="audit-note"'+(a.busy?' disabled':'')+'>Save the line</button>'+
+        '<button type="button" class="btn small" data-act="audit-rerun"'+(a.busy?' disabled':'')+'>'+ic('i-refresh')+'Re-run the ranking</button>'+
+        '<span class="spacer"></span><button type="button" class="btn primary" data-act="audit-send"'+(a.busy||!r.html?' disabled':'')+'>'+ic('i-mail')+'Send to '+esc(r.email)+'</button></div>';
+    }
+    h+=(a.busy?'<p class="faint" style="font-size:13px;margin:0 0 8px">'+esc(a.busy)+'</p>':'')+
+      (r.html?'<iframe class="audit-frame" sandbox="" title="Report preview" srcdoc="'+esc(r.html)+'" style="width:100%;height:70vh;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>':'<p class="empty">The report is still being prepared. Refresh in a minute.</p>')+'</div>';
+  }else{
+    var rows=a.tab==='sent'?a.sent:a.draft;
+    h+=rows.length?'<div class="card">'+rows.map(auditRow).join('')+'</div>':'<p class="empty">'+(a.tab==='sent'?'No report sent yet.':'No report waiting. New requests from sss.marketing/audit show up here.')+'</p>';
+  }
+  $('#view').innerHTML=h;
+}
+function auditOpen(id){
+  state.audits.open=id;state.audits.report=null;state.audits.busy='Loading…';renderAudits();
+  gauditCall({action:'get',id:id}).then(function(j){state.audits.report=j.report;state.audits.busy='';render();},function(){state.audits.open=null;state.audits.busy='';toast('That report did not load.');render();});
+}
+function auditNote(){
+  var a=state.audits,note=($('#auditNote')||{}).value||'';
+  a.busy='Saving…';renderAudits();
+  gauditCall({action:'note',id:a.open,note:note}).then(function(j){a.report.personal_note=note;if(j.html)a.report.html=j.html;a.busy='';renderAudits();toast('Saved.');},function(){a.busy='';renderAudits();toast('The line did not save.');});
+}
+function auditRerun(){
+  var a=state.audits;a.busy='Checking Google Maps again… (up to a minute)';renderAudits();
+  gauditCall({action:'rerun',id:a.open}).then(function(j){a.report.html=j.html;a.report.ranking_status=j.ranking_status;a.busy='';renderAudits();toast(j.ranking_status==='ok'?'Ranking updated.':'Ranking still unavailable (daily limit or Google Maps did not answer).');},function(){a.busy='';renderAudits();toast('The re-run did not work.');});
+}
+function auditSendAsk(){
+  var r=state.audits.report;if(!r)return;
+  modal('<h2>Send this report?</h2><p class="soft" style="margin:0 0 14px">To <b>'+esc(r.email)+'</b>, for <b>'+esc((r.data&&r.data.clinic&&r.data.clinic.name)||r.clinic||'')+'</b>, from audit@sss.marketing. It can’t be unsent.</p>'+
+    '<div class="row-actions"><button type="button" class="btn primary" data-act="audit-send-go">'+ic('i-mail')+'Send</button><button type="button" class="btn ghost" data-act="modal-close">Cancel</button></div>');
+}
+function auditSendGo(){
+  closeModal();
+  var a=state.audits,id=a.open;a.busy='Sending…';renderAudits();
+  gauditCall({action:'send',id:id}).then(function(){
+    a.busy='';a.open=null;a.report=null;toast('Sent from audit@sss.marketing.');
+    return loadAudits().then(function(){return loadAll();});
+  },function(e){
+    a.busy='';renderAudits();
+    var why=e&&e.error==='already_sent'?'Already sent.':e&&e.detail==='alias_missing'?'Not sent: audit@sss.marketing is not set up as a “Send mail as” address in Gmail yet.':e&&e.error==='not_ready'?'Not sent: the report is still being prepared.':'Not sent: '+((e&&(e.detail||e.error))||'the email service did not answer')+'.';
+    toast(why);
+  }).then(function(){render();});
 }
 
 /* ================= TEAM (admin) ================= */
