@@ -1,22 +1,26 @@
 /*! sss.marketing colour test: clinical blue vs the current cream.
  *  Loaded in <head> before the page draws, so nobody sees a flash of the other colours.
  *
- *  ON = false  Nobody is split. Everyone sees cream. Add ?theme=blue to any URL to preview blue
- *              in your own browser (?theme=cream to go back). Previews are never counted as test data.
+ *  DEFAULT     The look everyone gets while the test is off. Blue live since Dec 11, 2026;
+ *              plan is to start the split around Feb 11, 2027.
+ *  ON = false  Nobody is split. Everyone sees DEFAULT. Add ?theme=blue or ?theme=cream to any URL to
+ *              see that look in your own browser (?theme=default to go back). Previews are never counted.
  *  ON = true   Each new visitor gets cream or blue at random, 50/50, and keeps it on later visits
  *              (stored in this browser only, no cookie). s.js tags their events with the arm.
  *
- *  To end the test: set ON back to false (everyone returns to cream), or make the winner the default.
+ *  To end the test: set ON back to false (everyone returns to DEFAULT) and set DEFAULT to the winner.
  */
 (function () {
   "use strict";
+  var DEFAULT = "blue";
   var ON = false;
   var ARM_KEY = "sss_ab_color";      // test assignment, only written while ON
   var PREVIEW_KEY = "sss_theme_preview";
-  var theme = "cream", arm = null;
+  var theme = DEFAULT, arm = null;
   try {
     var q = new URLSearchParams(location.search).get("theme");
     if (q === "blue" || q === "cream") localStorage.setItem(PREVIEW_KEY, q);
+    if (q === "default") localStorage.removeItem(PREVIEW_KEY);
     var preview = localStorage.getItem(PREVIEW_KEY);
     if (preview) {
       theme = preview;
@@ -28,7 +32,7 @@
       }
       theme = arm;
     }
-  } catch (e) { arm = null; }
+  } catch (e) { theme = DEFAULT; arm = null; }
   window.SSS_THEME = theme;   // what this browser shows
   window.SSS_AB = arm;        // test arm, or null when not part of the test
   if (theme !== "blue") return;
