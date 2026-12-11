@@ -360,7 +360,7 @@
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(TRACK_URL, body)) return;
     } catch (e) {}
-    try { fetch(TRACK_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    try { void 0&&fetch(TRACK_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}
   }
 
   /* ---------- component ---------- */
