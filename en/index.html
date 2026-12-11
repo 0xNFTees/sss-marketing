@@ -1008,7 +1008,11 @@ h1,h2,h3,h4,.h2,.final-title,.pricing-statement,.never-title,.council-title,.tea
 .trust-bar{list-style:none;display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:clamp(40px,5vw,64px);padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .trust-bar li{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink)}
 .trust-bar svg{color:var(--tan-deep);flex-shrink:0}
-.offer-live{font-size:16px}
+.offer-live{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;width:fit-content;max-width:100%;margin:18px auto 0;padding:7px 16px 7px 12px;background:var(--surface-a);border:1px solid var(--rule);border-radius:999px;font-size:14px;line-height:1.4;color:var(--ink-2);box-shadow:0 1px 2px rgba(11,46,79,0.05)}
+.offer-live::before{content:'';width:8px;height:8px;border-radius:50%;background:#2BB3A3;box-shadow:0 0 0 4px rgba(43,179,163,0.18);flex-shrink:0;margin-right:4px}
+.offer-live a{color:var(--ink);font-weight:700;border-bottom:none;padding-bottom:0}
+.offer-live a:hover{color:var(--forest);border-bottom:none;text-decoration:underline;text-underline-offset:3px}
+.offer-live a+a::before{margin:0 6px 0 0;font-weight:400}
 /* commitments: check marks instead of crosses */
 .never-x{width:18px!important;height:18px!important;border-radius:50%;background:var(--tan-deep)!important;position:relative}
 .never-x::before{content:''!important;position:absolute;left:5px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)!important;background:none!important}
