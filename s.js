@@ -17,6 +17,7 @@
     ev.h = location.hostname;
     ev.u = location.pathname;
     ev.lg = (document.documentElement.lang || "").slice(0, 2);
+    if (window.SSS_AB) ev.ab = window.SSS_AB;   // colour test arm (see /ab.js), only while the test is on
     var body = JSON.stringify(ev);
     try { if (navigator.sendBeacon && navigator.sendBeacon(URL_, body)) return; } catch (e) {}
     try { fetch(URL_, { method: "POST", body: body, keepalive: true, mode: "no-cors" }); } catch (e) {}

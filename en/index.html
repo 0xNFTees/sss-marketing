@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fefae0">
+<script src="/ab.js"></script>
 <title>Dental Marketing Agency in Canada | Google Ads for Dentists | SSS</title>
 <meta name="description" content="A marketing agency for dental clinics: Google Ads, Google Business Profile, reviews and a monthly report. $450 per month per clinic. Free CDCP calculator.">
 <meta name="format-detection" content="telephone=no">
@@ -212,6 +213,31 @@
   --col-gap:32px;
   --section-y:clamp(88px,10vw,144px);
 }
+
+/* ========== COLOUR TEST: clinical blue ==========
+   Applied only when /ab.js sets data-theme="blue" on <html>. Same layout and copy; colours only. */
+html[data-theme="blue"]{
+  --paper:#F3F8FC;      /* cool white base */
+  --surface-a:#FFFFFF;
+  --surface-b:#E8F1F9;
+  --sage:#DCEBF7;       /* soft blue panel */
+  --tan:#2BB3A3;        /* mint accent: rules, borders, numerals on navy */
+  --ink:#0B2E4F;        /* navy: headings and text */
+  --forest:#1F6FB2;     /* medical blue: primary buttons, selected states */
+  --tan-deep:#0B7268;   /* deep mint for small labels (4.8:1 or better on every light surface) */
+  --navy:#0B2E4F;
+  --ink-2:rgba(11,46,79,0.76);
+  --paper-2:rgba(255,255,255,0.82);
+  --rule:rgba(11,46,79,0.14);
+  --rule-soft:rgba(11,46,79,0.09);
+  --rule-on-forest:rgba(255,255,255,0.22);
+}
+html[data-theme="blue"] nav{background:rgba(243,248,252,0.94)}
+html[data-theme="blue"] .hero h1 .h1-b{color:var(--forest)}
+html[data-theme="blue"] .final,html[data-theme="blue"] footer{background:var(--navy)}
+html[data-theme="blue"] .final .cta-primary{background:#FFFFFF;color:var(--forest)}
+html[data-theme="blue"] .booking-field input,html[data-theme="blue"] .booking-field textarea,html[data-theme="blue"] .booking-field select{border-color:rgba(11,46,79,0.2)}
+html[data-theme="blue"] .booking-field input:focus,html[data-theme="blue"] .booking-field textarea:focus{border-color:var(--forest);background:#FFFFFF}
 
 /* ========== RESET / BASE ========== */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1753,7 +1779,7 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
     const m=document.getElementById("cdcpOfferMount");if(!m)return;
     m.textContent="";
     const c=document.createElement("cdcp-calculator");
-    c.setAttribute("data-lang",lang);c.setAttribute("data-province","QC");c.setAttribute("data-primary-color","#1B3B36");
+    c.setAttribute("data-lang",lang);c.setAttribute("data-province","QC");c.setAttribute("data-primary-color",window.SSS_THEME==="blue"?"#1F6FB2":"#1B3B36");
     c.setAttribute("data-clinic-name",lang==="fr"?"Notre clinique dentaire":"Our Dental Clinic");
     c.setAttribute("data-booking-url",(lang==="en"?"/en/":"/")+"#contact");
     m.appendChild(c);
@@ -1772,7 +1798,7 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
     detailEl.innerHTML=html;detailEl.classList.add("open");
     detailEl.classList.toggle("has-quiz",id==='s5');
     document.getElementById("svcDetailClose").addEventListener("click",closeSvc);
-    if(id==='s5'){var cq=document.createElement('cdcp-calculator');cq.setAttribute('data-lang',lang);cq.setAttribute('data-province','QC');cq.setAttribute('data-primary-color','#1C1812');cq.setAttribute('data-clinic-name',lang==='fr'?'Notre clinique dentaire':'Our Dental Clinic');cq.setAttribute('data-booking-url','/#contact');document.getElementById('cdcpQuizHome').appendChild(cq);}
+    if(id==='s5'){var cq=document.createElement('cdcp-calculator');cq.setAttribute('data-lang',lang);cq.setAttribute('data-province','QC');cq.setAttribute('data-primary-color',window.SSS_THEME==="blue"?'#0B2E4F':'#1C1812');cq.setAttribute('data-clinic-name',lang==='fr'?'Notre clinique dentaire':'Our Dental Clinic');cq.setAttribute('data-booking-url','/#contact');document.getElementById('cdcpQuizHome').appendChild(cq);}
   }
   function closeSvc(){
     detailEl.classList.remove("open");
