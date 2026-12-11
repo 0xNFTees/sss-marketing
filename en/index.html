@@ -23,8 +23,6 @@
 
 <!-- Resource hints: preload above-the-fold assets -->
 <link rel="preload" as="image" href="logo-nav.png">
-<link rel="preload" as="font" type="font/woff2" href="./fonts/newsreader-latin-opsz-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="./fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -179,10 +177,7 @@
 <noscript><style>.fade-in{opacity:1!important;transform:none!important}
 </style></noscript>
 <style>
-/* ========== FONTS (SIL Open Font License, see /fonts/OFL-*.txt) ========== */
-@font-face{font-family:'Newsreader';src:url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Newsreader';src:url('/fonts/newsreader-latin-wght-italic.woff2') format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+/* ========== FONTS: Arial only (system font, nothing to load) ========== */
 
 /* ========== TOKENS ========== */
 :root{
@@ -203,8 +198,8 @@
   --rule-soft:rgba(28,24,18,0.10);
   --rule-on-forest:rgba(254,250,224,0.22);
 
-  --display:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --body:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --display:Arial,Helvetica,sans-serif;
+  --body:Arial,Helvetica,sans-serif;
 
   --ease:cubic-bezier(0.16,1,0.3,1);
   --nav-h:72px;

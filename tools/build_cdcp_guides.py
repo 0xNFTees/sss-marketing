@@ -372,8 +372,6 @@ def page(c, css):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="shortcut icon" href="/favicon.ico">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-opsz-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SSS">
 <meta property="og:locale" content="{c['locale']}">

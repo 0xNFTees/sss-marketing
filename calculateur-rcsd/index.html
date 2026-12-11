@@ -14,8 +14,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="shortcut icon" href="/favicon.ico">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-opsz-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SSS">
 <meta property="og:locale" content="fr_CA">
@@ -182,8 +180,6 @@
 <style>
 
 /* Fonts and tokens shared with the homepage and /tarifs (Nov 2026 system; SIL OFL, see /fonts/OFL-*.txt) */
-@font-face{font-family:'Newsreader';src:url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Hanken Grotesk';src:url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
   --paper:#fefae0;
@@ -201,8 +197,8 @@
   --rule-soft:rgba(28,24,18,0.10);
   --rule-on-forest:rgba(254,250,224,0.22);
 
-  --display:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --body:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --display:Arial,Helvetica,sans-serif;
+  --body:Arial,Helvetica,sans-serif;
 
   --ease:cubic-bezier(0.16,1,0.3,1);
   --nav-h:72px;
