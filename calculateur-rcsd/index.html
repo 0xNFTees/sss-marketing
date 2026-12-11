@@ -2,6 +2,7 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
+<script src="/ab.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fefae0">
 <title>Calculateur RCSD 2026 : admissibilité et quote-part | SSS</title>
@@ -357,6 +358,11 @@ h1 em{display:block;font-style:normal;font-size:0.62em;line-height:1.3;margin-to
 .section-head .num,.section-head .sep,.section-head>.num{display:none!important}
 .btn,.cta-primary,.cta-nav{border-radius:6px}
 .label,.nav-lang-link,.section-head,.criteria-label,.sage-block .sage-eyebrow,.quiz-demo-tag,.footer-col-label{text-transform:none!important;letter-spacing:0!important}
+/* clinical blue, set by /ab.js like the homepage (data-theme="blue") */
+html[data-theme="blue"]{--paper:#F3F8FC;--surface-a:#FFFFFF;--surface-b:#E8F1F9;--sage:#DCEBF7;--tan:#2BB3A3;--ink:#0B2E4F;--forest:#1F6FB2;--tan-deep:#0B7268;--navy:#0B2E4F;--ink-2:rgba(11,46,79,0.76);--paper-2:rgba(255,255,255,0.82);--rule:rgba(11,46,79,0.14);--rule-soft:rgba(11,46,79,0.09);--rule-on-forest:rgba(255,255,255,0.22)}
+html[data-theme="blue"] nav{background:rgba(243,248,252,0.94)}
+html[data-theme="blue"] footer{background:var(--navy)}
+.hero h1 em{color:var(--ink-2)}
 
 /* Patient guide additions */
 .verified{margin-top:22px;font-size:14px;color:var(--ink-2)}

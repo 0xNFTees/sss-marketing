@@ -360,6 +360,7 @@ def page(c, css):
 <html lang="{c['hreflang']}">
 <head>
 <meta charset="utf-8">
+<script src="/ab.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fefae0">
 <title>{esc(c['title'])}</title>
