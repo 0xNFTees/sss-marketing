@@ -105,6 +105,7 @@
       vEmerg: "Emergency (exam + X-ray)",
       expect: "Most CDCP patients expect their care to be free. Here is what this visit is likely to cost you.",
       preauth: "Some treatments, such as crowns and partial dentures, need CDCP approval before care. Your clinic sends the treatment plan first. Most answers come in 5 to 7 business days.",
+      notCov: "Not covered by the CDCP: implants, whitening and veneers. Braces are not available under the CDCP for now.",
       youPay: "Your estimated share",
       ofFee: function (m) { return "of a " + m + " visit"; },
       barCdcp: "CDCP pays",
@@ -177,6 +178,7 @@
       vEmerg: "Urgence (examen + radiographie)",
       expect: "La plupart des patients du RCSD s'attendent à des soins gratuits. Voici ce que cette visite devrait vous coûter.",
       preauth: "Certains traitements, comme les couronnes et les prothèses partielles, doivent être approuvés par le RCSD avant les soins. Votre clinique envoie d'abord le plan de traitement. La plupart des réponses arrivent en 5 à 7 jours ouvrables.",
+      notCov: "Non couverts par le RCSD : implants, blanchiment et facettes. L'orthodontie, comme les broches, n'est pas offerte par le RCSD pour l'instant.",
       youPay: "Votre part estimée",
       ofFee: function (m) { return "pour une visite de " + m; },
       barCdcp: "Versé par le RCSD",
@@ -648,6 +650,7 @@
     screen.appendChild(ledger);
     screen.appendChild(el("p", "fine", T.gapWhy + " " + T.estNote(GUIDE[S.province])));
     screen.appendChild(el("p", "fine", T.preauth));
+    screen.appendChild(el("p", "fine", T.notCov));
 
     screen.appendChild(el("p", "nx", T.nextSteps));
     var a1 = el("div", "act");
