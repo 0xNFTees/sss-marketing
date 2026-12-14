@@ -478,7 +478,7 @@ def page(c, css):
 }})();
 </script>
 <script src="/s.js" defer></script>
-<script src="/embed/index.js?v=2768d471" defer></script>
+<script src="/embed/index.js?v=6d4ceb01" defer></script>
 </body>
 </html>
 """

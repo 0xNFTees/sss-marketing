@@ -66,7 +66,7 @@
   var STR = {
     en: {
       title: "Canadian Dental Care Plan",
-      subtitle: "Check your eligibility and estimate your out-of-pocket cost in under a minute.",
+      subtitle: "Check your eligibility and see what you'll pay before your first visit.",
       defaultClinic: "Our Dental Clinic",
       qOf: function (a, b) { return "Question " + a + " of " + b; },
       back: "Back",
@@ -103,6 +103,8 @@
       vNew: "First visit (exam, X-rays, cleaning)",
       vRecall: "Existing patient (exam + cleaning)",
       vEmerg: "Emergency (exam + X-ray)",
+      expect: "Most CDCP patients expect their care to be free. Here is what this visit is likely to cost you.",
+      preauth: "Some treatments, such as crowns and partial dentures, need CDCP approval before care. Your clinic sends the treatment plan first. Most answers come in 5 to 7 business days.",
       youPay: "Your estimated share",
       ofFee: function (m) { return "of a " + m + " visit"; },
       barCdcp: "CDCP pays",
@@ -136,7 +138,7 @@
     },
     fr: {
       title: "Régime canadien de soins dentaires",
-      subtitle: "Vérifiez votre admissibilité et estimez votre part en moins d'une minute.",
+      subtitle: "Vérifiez votre admissibilité et voyez combien vous paierez avant votre premier rendez-vous.",
       defaultClinic: "Notre clinique dentaire",
       qOf: function (a, b) { return "Question " + a + " sur " + b; },
       back: "Retour",
@@ -173,6 +175,8 @@
       vNew: "Première visite (examen, radiographies, nettoyage)",
       vRecall: "Patient actuel (examen + nettoyage)",
       vEmerg: "Urgence (examen + radiographie)",
+      expect: "La plupart des patients du RCSD s'attendent à des soins gratuits. Voici ce que cette visite devrait vous coûter.",
+      preauth: "Certains traitements, comme les couronnes et les prothèses partielles, doivent être approuvés par le RCSD avant les soins. Votre clinique envoie d'abord le plan de traitement. La plupart des réponses arrivent en 5 à 7 jours ouvrables.",
       youPay: "Votre part estimée",
       ofFee: function (m) { return "pour une visite de " + m; },
       barCdcp: "Versé par le RCSD",
@@ -275,6 +279,7 @@
     "h3{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}" +
     ".note{font-size:13.5px;color:var(--mut);margin-bottom:4px}" +
     /* result: figure + coverage bar */
+    ".expect{font-size:13.5px;line-height:1.5;color:var(--ink);margin:16px 0 0}" +
     ".fig{margin:14px 0 6px}" +
     ".fig .lbl{font-size:12.5px;font-weight:600;color:var(--mut)}" +
     ".fig .amt{font-size:36px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--ink)}" +
@@ -599,6 +604,8 @@
 
     var e = estimate(S.province, S.visit, S.inc);
 
+    if (e.patient > 0) screen.appendChild(el("p", "expect", T.expect));
+
     var fig = el("div", "fig");
     fig.appendChild(el("div", "lbl", T.youPay));
     var amt = el("div", "amt", T.money(e.patient));
@@ -640,6 +647,7 @@
     ledger.appendChild(tb);
     screen.appendChild(ledger);
     screen.appendChild(el("p", "fine", T.gapWhy + " " + T.estNote(GUIDE[S.province])));
+    screen.appendChild(el("p", "fine", T.preauth));
 
     screen.appendChild(el("p", "nx", T.nextSteps));
     var a1 = el("div", "act");
