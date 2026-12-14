@@ -343,7 +343,7 @@
   /* ---------- anonymous usage counts ---------- */
   // Counts views, starts, results (tier or reason only), and booking / call / apply clicks per clinic site.
   // No cookies, no answers, nothing that identifies a patient. Off with data-analytics="off".
-  var TRACK_URL = "https://zikfxleqejynrwelgpbc.supabase.co/functions/v1/collect";
+  var TRACK_URL = "https://preview.invalid/collect";
   function pageOf() {
     // Inside the iframe shell (frame.html) the clinic's page is the referrer.
     try {
