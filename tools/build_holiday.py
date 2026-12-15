@@ -133,6 +133,9 @@ EXTRA_CSS = """<style id="holiday-layer">
 /* Holiday landing page only (tools/build_holiday.py) */
 .hx-hero .hero-copy > .label{color:var(--forest)}
 .hx-steps .sheet-time{font-weight:700}
+.tp-section{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(40px,5vw,64px)}
+.tp-title{margin-bottom:clamp(24px,3vw,36px);max-width:22em}
+.tp-section .tp-fig{margin-bottom:0}
 .hx-steps .sheet-row{align-items:flex-start}
 .hx-steps .sheet-what{line-height:1.45}
 .hx-steps .sheet-note{font-size:15px;line-height:1.5;color:var(--ink-2)}
@@ -184,6 +187,10 @@ def build():
     contact = cut(src, '<!-- Booking calendar -->', '</main>')
     contact = contact[: contact.rindex("</section>") + len("</section>\n")]
     tail = src[src.index("<footer>"):]
+    photo = cut(src, "<!-- TEAM PHOTO", "<!-- /TEAM PHOTO -->")
+    photo = ('<section class="section section--surface-a tp-section" aria-labelledby="tpTitle">\n  <div class="container">\n'
+             '    <h2 class="h2 tp-title" id="tpTitle" data-i="teamTitle">Deux associés qui travaillent encore en clinique</h2>\n'
+             + photo + '  </div>\n</section>\n')
 
     # ---- head ----
     head = re.sub(r'<!-- JSON-LD.*?</script>\s*', "", head, flags=re.S)
@@ -214,7 +221,7 @@ def build():
                "        if(extra.length) notes = (extra.join(' · ') + (notes ? '\\n' + notes : '')).slice(0, 2000);\n" + NOTE_JS)
 
     page = head + "<body>\n\n" + '<a class="skip-link" href="#main-content" data-i="skipLink">Aller au contenu</a>\n\n' + nav + \
-        '\n<main id="main-content">\n' + HERO_HTML + "\n" + offer + "\n" + book + "\n" + contact + "\n</main>\n\n" + tail
+        '\n<main id="main-content">\n' + HERO_HTML + "\n" + offer + "\n" + photo + "\n" + book + "\n" + contact + "\n</main>\n\n" + tail
 
     for lg in ("fr", "en"):
         d = D[lg]
@@ -230,6 +237,7 @@ def build():
         # visible text, so the page reads right before (and without) JavaScript
         p = re.sub(r'(<(\w+)\b[^>]*\sdata-i="([^"]+)"[^>]*>)([^<]*)(</\2>)',
                    lambda m: m.group(1) + (html.escape(d[m.group(3)], quote=False) if m.group(3) in d else m.group(4)) + m.group(5), p)
+        p = re.sub(r'(data-i-alt="([^"]+)" alt=")[^"]*(")', lambda m: m.group(1) + html.escape(d.get(m.group(2), ""), quote=True) + m.group(3), p)
         if lg == "en":
             p = p.replace('<html lang="fr-CA" data-page-lang="fr">', '<html lang="en-CA" data-page-lang="en">', 1)
             p = p.replace('<meta property="og:locale" content="fr_CA">', '<meta property="og:locale" content="en_CA">', 1)

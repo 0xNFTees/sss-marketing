@@ -65,6 +65,9 @@ def home():
                 lambda m: m.group(1) + (html.escape(E[m.group(3)], quote=False) if m.group(3) in E else m.group(4)) + m.group(5), en)
     # links that have an English twin
     en = re.sub(r'href="([^"]*)"([^>]*)data-href-en="([^"]*)"', r'href="\3"\2data-href-en="\3"', en)
+    # image alt text that has a dictionary key
+    en = re.sub(r'(data-i-alt="([^"]+)" alt=")[^"]*(")',
+                lambda m: m.group(1) + (html.escape(E[m.group(2)], quote=True) if m.group(2) in E else "") + m.group(3), en)
     # document language and head
     en = en.replace('<html lang="fr-CA" data-page-lang="fr">', '<html lang="en-CA" data-page-lang="en">', 1)
     en = re.sub(r"<title>[^<]*</title>", "<title>" + html.escape(E["metaTitle"], quote=False) + "</title>", en, count=1)
