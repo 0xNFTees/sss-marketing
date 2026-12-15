@@ -34,6 +34,22 @@
   var p = new URLSearchParams(location.search);
   send({ n: "pageview", r: ref, us: p.get("utm_source"), um: p.get("utm_medium"), uc: p.get("utm_campaign") });
 
+  // The campaign a visit arrived from (an email link's utm values), kept for this tab only,
+  // so the button clicks and the booking made later in the visit count toward it.
+  var camp = null;
+  try {
+    if (p.get("utm_campaign") || p.get("utm_source")) {
+      camp = { us: p.get("utm_source"), um: p.get("utm_medium"), uc: p.get("utm_campaign") };
+      sessionStorage.setItem("sss_utm", JSON.stringify(camp));
+    } else {
+      camp = JSON.parse(sessionStorage.getItem("sss_utm") || "null");
+    }
+  } catch (e) {}
+  function withCamp(ev) {
+    if (camp) { ev.us = camp.us; ev.um = camp.um; ev.uc = camp.uc; }
+    return ev;
+  }
+
   // Clicks on the buttons that lead to a booking, the calculator, pricing or email.
   var CTA = ".cta-primary, .cta-nav, .btn, .offer-btn, .hero-try, .pricing-mail, [data-track]";
   document.addEventListener("click", function (e) {
@@ -42,9 +58,9 @@
     var href = a.getAttribute("href") || "";
     if (!(a.matches(CTA) || /#contact|#calculateur|^mailto:|\/tarifs/.test(href))) return;
     var label = a.getAttribute("data-track") || (a.textContent || "").replace(/\s+/g, " ").trim();
-    send({ n: "cta_click", l: label.slice(0, 80) });
+    send(withCamp({ n: "cta_click", l: label.slice(0, 80) }));
   }, true);
 
   // A booking confirmed by the booking service (dispatched by the homepage).
-  window.addEventListener("sss-booked", function () { send({ n: "booked" }); });
+  window.addEventListener("sss-booked", function () { send(withCamp({ n: "booked" })); });
 })();
