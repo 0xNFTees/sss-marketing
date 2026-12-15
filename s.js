@@ -61,6 +61,25 @@
     send(withCamp({ n: "cta_click", l: label.slice(0, 80) }));
   }, true);
 
+  // How far down the page the visitor read (once each at 50% and 90%), and one "engaged" event
+  // when a person has been on the page 10 seconds and has scrolled, tapped or typed.
+  // Link scanners in mail systems open the page but never do either, so this separates them from people.
+  var depth = { 50: false, 90: false }, acted = false, engagedSent = false, t0 = Date.now();
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = h > 0 ? (window.scrollY / h) * 100 : 100;
+    [50, 90].forEach(function (d) {
+      if (!depth[d] && pct >= d) { depth[d] = true; send(withCamp({ n: "scroll", l: String(d) })); }
+    });
+  }
+  function act() {
+    acted = true;
+    if (!engagedSent && Date.now() - t0 >= 10000) { engagedSent = true; send(withCamp({ n: "engaged" })); }
+  }
+  window.addEventListener("scroll", function () { onScroll(); act(); }, { passive: true });
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, act, { passive: true, capture: true }); });
+  setTimeout(function () { if (acted && !engagedSent) { engagedSent = true; send(withCamp({ n: "engaged" })); } }, 10000);
+
   // A booking confirmed by the booking service (dispatched by the homepage).
   window.addEventListener("sss-booked", function () { send(withCamp({ n: "booked" })); });
 })();
