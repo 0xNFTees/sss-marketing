@@ -135,6 +135,7 @@ EXTRA_CSS = """<style id="holiday-layer">
 .hx-steps .sheet-time{font-weight:700}
 .hx-steps .sheet-row{align-items:flex-start}
 .hx-steps .sheet-what{line-height:1.45}
+.hx-steps .sheet-note{font-size:15px;line-height:1.5;color:var(--ink-2)}
 .nav-links{display:none}
 </style>
 """
