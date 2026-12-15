@@ -1438,6 +1438,7 @@ h1,h2,h3,h4,.h2,.final-title,.pricing-statement,.never-title,.council-title,.tea
 
     function submitBooking(payload){
       if(!API_ENABLED) return Promise.reject(new Error('api_not_configured'));
+      return Promise.resolve({ok:false,error:'preview'}); // preview copy: nothing is booked
       // Apps Script Web Apps reject custom Content-Type via CORS preflight,
       // so we send text/plain with a JSON body. Apps Script reads
       // e.postData.contents regardless of declared MIME type.
@@ -1763,7 +1764,7 @@ h1,h2,h3,h4,.h2,.final-title,.pricing-statement,.never-title,.council-title,.tea
         case 'busy':           return dict.bookingErrTaken;
         case 'no_calendar':    return dict.bookingErrGeneric;
         case 'server_error':   return dict.bookingErrGeneric;
-        default:               return dict.bookingErrGeneric;
+        default:               return code==='preview' ? (getLang()==='en'?'Preview copy: booking is switched off here.':'Copie d\'aperçu : la réservation est désactivée ici.') : dict.bookingErrGeneric;
       }
     }
     function showSuccess(payload){
