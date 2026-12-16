@@ -3,7 +3,7 @@
  *  Visit any page with ?notrack=1 to stop counting your own browser (?notrack=0 to undo). */
 (function () {
   "use strict";
-  var URL_ = "https://zikfxleqejynrwelgpbc.supabase.co/functions/v1/collect";
+  var URL_ = "https://pqdzoaaukavkuqwzhqev.supabase.co/functions/v1/collect";
   try {
     var q = new URLSearchParams(location.search);
     if (q.get("notrack") === "1") localStorage.setItem("sss_notrack", "1");
