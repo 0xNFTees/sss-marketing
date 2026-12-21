@@ -6,35 +6,28 @@
 
 Facts come from canada.ca and RAMQ; the dates and figures are in FACTS below.
 Re-run after editing:  python3 tools/build_cdcp_guides.py
-The page CSS is taken from /cdcp/index.html so the look stays in step with it.
+The page shell, footer and CSS are shared with the other pages (site_common.py, page.css).
 """
-import html, json, re, pathlib
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://sss.marketing"
+from site_common import (SITE, french, breadcrumbs, esc, faq_html, faqpage, org_ref, section_html, shell, webapp, webpage, website,
+                         widget_html, write)
 
 FACTS = {
     "verified_iso": "2026-11-18",
-    "stats_asof_iso": "2026-10-31",
+    "modified_iso": "2026-12-21",
+    "stats_asof_iso": "2026-11-30",
 }
-
-def esc(s):
-    return html.escape(s, quote=True)
 
 # --------------------------------------------------------------------------
 # Content
 # --------------------------------------------------------------------------
 EN = {
-    "lang": "en", "locale": "en_CA", "hreflang": "en-CA",
-    "path": "/cdcp-calculator/", "alt_path": "/calculateur-rcsd/",
+    "lang": "en",
+    "path": "/cdcp-calculator/",
     "title": "CDCP Calculator 2026: Eligibility and Co-Pay | SSS",
     "desc": "Check if you qualify for the Canadian Dental Care Plan and estimate your co-pay in 60 seconds. Official 2026–27 income tiers, coverage and renewal dates.",
     "og_title": "CDCP calculator: eligibility and co-pay in 60 seconds",
-    "skip": "Skip to content",
-    "nav": [("/en/#services", "Method"), ("/en/pricing/", "Pricing"), ("/cdcp/", "For clinics")],
-    "lang_link": ("/calculateur-rcsd/", "fr", "Français"),
-    "nav_cta": ("/cdcp/", "For dental clinics"),
-    "home": "/en/",
+    "nav": [("/en/#services", "Method"), ("/en/pricing/", "Pricing"), ("/en/cdcp-calculator-for-clinics/", "For clinics")],
+    "nav_cta": ("/en/cdcp-calculator-for-clinics/", "For dental clinics"),
     "crumbs": [("SSS", "/en/"), ("CDCP calculator", "/cdcp-calculator/")],
     "eyebrow": "Canadian Dental Care Plan · 2026–27",
     "h1": "CDCP calculator: check your eligibility and co-pay in 60 seconds.",
@@ -83,10 +76,13 @@ EN = {
         {"id": "quebec", "label": "In Quebec", "title": "RAMQ pays first for what it covers.",
          "lede": "For children under 10 and people on financial assistance with a claim booklet, the dentist bills RAMQ for RAMQ-covered services. CDCP can cover the services RAMQ does not, such as cleanings, if the patient is eligible.",
          "link": ("/calculateur-rcsd/", "Read the full Quebec guide, in French")},
-        {"id": "numbers", "label": "By the numbers", "title": "CDCP in 2026–27, as of October 31, 2026.",
-         "stats": [("5,163,512", "people enrolled for 2026–27"), ("1,773,233", "of them have already had a claim approved"),
-                   ("29,762", "participating oral health providers"), ("1,438,307", "people enrolled in Quebec")],
+        {"id": "numbers", "label": "By the numbers", "title": "CDCP in 2026–27, as of November 30, 2026.",
+         "stats": [("5,350,103", "people enrolled for 2026–27"), ("2,173,388", "of them have already had a claim approved"),
+                   ("29,905", "participating oral health providers"), ("1,477,469", "people enrolled in Quebec")],
          "after": "Source: Canadian Dental Care Plan application statistics, canada.ca, updated weekly."},
+        {"id": "clinics", "label": "For dental clinics", "title": "Run a dental clinic? This calculator can sit on your website, free.",
+         "lede": "Same calculator, your clinic's name and colours, your booking link. SSS installs it in one 30-minute call.",
+         "cta": ("Put the CDCP calculator on your clinic's website.", "/en/cdcp-calculator-for-clinics/", "See the clinic version")},
     ],
     "faq_label": "Questions", "faq_title": "What people ask about CDCP.",
     "faq": [
@@ -94,14 +90,11 @@ EN = {
         ("Who qualifies for CDCP?", "Canadian residents for tax purposes with no access to private dental insurance, an adjusted family net income under $90,000, and last year's tax return filed, for themselves and their spouse or common-law partner."),
         ("How much will I pay at the dentist with CDCP?", "Your co-payment is 0%, 40% or 60% of the CDCP fee depending on family income, plus any difference between your dentist's fee and the CDCP fee. The calculator on this page estimates it for a typical visit."),
         ("Does CDCP cover braces, Invisalign or implants?", "No. Orthodontic services are currently not available under CDCP, and implants are not on the list of covered services."),
-        ("Does every dentist accept CDCP?", "No, but most do: 29,762 oral health providers participated as of October 31, 2026. Ask the clinic before booking, or use the provider search on Sun Life's CDCP site."),
+        ("Does every dentist accept CDCP?", "No, but most do: 29,905 oral health providers participated as of November 30, 2026. Ask the clinic before booking, or use the provider search on Sun Life's CDCP site."),
         ("Can my dentist charge more than CDCP pays?", "Yes. CDCP fees are often below provincial fee guides. If the clinic's fee is higher, you pay the difference, in addition to any co-payment."),
         ("When do I need to renew CDCP?", "Every year, in the spring. In 2026 the renewal window ran April 15 to June 1, and coverage for those who did not renew ended June 30."),
         ("I missed the renewal deadline. What now?", "You can apply again for the 2026–27 benefit period, but you will have a gap in coverage, and care received during the gap is not reimbursed."),
     ],
-    "clinic": {"title": "Run a dental clinic? Put this calculator on your website, free.",
-               "body": "Same calculator, your clinic's name and colours, your booking link. SSS installs it in one 30-minute call.",
-               "cta": ("/cdcp/", "See the clinic version")},
     "sources_label": "Sources",
     "sources": [
         ("Do you qualify, canada.ca", "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html"),
@@ -111,25 +104,18 @@ EN = {
         ("Coordination with Quebec programs, canada.ca", "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/providers/fact-sheet-qc.html"),
     ],
     "disclaimer": "SSS is a marketing agency for dental clinics. This page is general information, not advice, and it is not affiliated with the Government of Canada.",
-    "footer_tag": "Dental marketing, measured at the chair.",
-    "footer_nav": [("/en/", "Home"), ("/en/pricing/", "Pricing"), ("/cdcp/", "CDCP calculator for clinics"), ("/calculateur-rcsd/", "Français")],
-    "footer_contact": [("mailto:info@sss.marketing", "info@sss.marketing"), ("/en/#contact", "Book a call")],
-    "nav_label": "Navigation", "contact_label": "Contact",
-    "legal": "© 2026 SSS Marketing. All rights reserved. Anonymous visit counts, no cookies.",
-    "app_name": "CDCP eligibility and co-pay calculator",
+    "app_name": "CDCP eligibility and co-pay calculator", "app_audience": "Dental patients in Canada",
+    "og_image": "/cdcp/og-image.png",
 }
 
 FR = {
-    "lang": "fr", "locale": "fr_CA", "hreflang": "fr-CA",
-    "path": "/calculateur-rcsd/", "alt_path": "/cdcp-calculator/",
-    "title": "Calculateur RCSD 2026 : admissibilité et quote-part | SSS",
-    "desc": "Vérifiez votre admissibilité au Régime canadien de soins dentaires et estimez votre quote-part en 60 secondes. Paliers 2026-2027, soins couverts, RAMQ.",
+    "lang": "fr",
+    "path": "/calculateur-rcsd/",
+    "title": "Calculateur RCSD 2026 | Patients et clinique dentaire | SSS",
+    "desc": "Calculateur RCSD gratuit : admissibilité et quote-part en 60 secondes. Vous dirigez une clinique dentaire ? Installez-le sur votre site, sans frais.",
     "og_title": "Calculateur RCSD : admissibilité et quote-part en 60 secondes",
-    "skip": "Aller au contenu",
     "nav": [("/#services", "Méthode"), ("/tarifs/", "Tarifs"), ("/rcsd/", "Pour les cliniques")],
-    "lang_link": ("/cdcp-calculator/", "en", "English"),
     "nav_cta": ("/rcsd/", "Pour les cliniques dentaires"),
-    "home": "/",
     "crumbs": [("SSS", "/"), ("Calculateur RCSD", "/calculateur-rcsd/")],
     "eyebrow": "Régime canadien de soins dentaires · 2026-2027",
     "h1": "Calculateur RCSD : vérifiez votre admissibilité et votre quote-part en 60 secondes.",
@@ -141,6 +127,15 @@ FR = {
     "widget": {"lang": "fr", "province": "QC", "clinic": "un dentiste RCSD près de chez vous",
                "booking": "https://www.sunlife.ca/sl/cdcp/fr/member/provider-search/"},
     "sections": [
+        {"id": "cliniques", "label": "Pour les cliniques dentaires", "title": "Un calculateur RCSD pour le site de votre clinique dentaire.",
+         "lede": "C'est le même outil que ci-dessus, au nom de votre clinique. Le patient sait s'il est admissible et ce qu'il paiera avant d'appeler votre réception.",
+         "grid": [
+            ("Prix", "Gratuit", "Aucuns frais d'installation, aucun abonnement. Le badge « Propulsé par SSS » reste affiché sous l'outil."),
+            ("Installation", "Un appel de 30 minutes", "Avec le propriétaire ou le gestionnaire. WordPress, Squarespace, Wix, Webflow, Shopify ou site sur mesure."),
+            ("À vos couleurs", "Votre nom, votre bouton", "Le bouton du résultat mène à votre page de prise de rendez-vous. Votre numéro peut s'y ajouter."),
+            ("Langues", "Français et anglais", "L'estimation suit la province de la clinique et son guide tarifaire 2026."),
+         ],
+         "cta": ("Mettez ce calculateur RCSD sur le site de votre clinique.", "/rcsd/", "Voir la version pour cliniques")},
         {"id": "admissibilite", "label": "Qui est admissible", "title": "Quatre conditions, toutes requises.",
          "lede": "Ce sont les conditions fédérales publiées sur canada.ca. Votre conjoint·e ou conjoint·e de fait doit aussi remplir celles qui touchent l'impôt.",
          "grid": [
@@ -182,9 +177,9 @@ FR = {
             ("Renouveler chaque printemps", "En 2026, le renouvellement a eu lieu du 15 avril au 1er juin. Les membres qui n'ont pas renouvelé ont perdu leur couverture le 30 juin et peuvent refaire une demande, avec une période sans couverture."),
          ],
          "after": "Les soins reçus pendant une période sans couverture ne sont pas remboursés par la suite."},
-        {"id": "chiffres", "label": "En chiffres", "title": "Le RCSD en 2026-2027, au 31 octobre 2026.",
-         "stats": [("1 438 307", "personnes inscrites au Québec"), ("436 699", "d'entre elles ont déjà eu une réclamation approuvée"),
-                   ("5 866", "fournisseurs de soins participants au Québec"), ("5 163 512", "personnes inscrites au Canada")],
+        {"id": "chiffres", "label": "En chiffres", "title": "Le RCSD en 2026-2027, au 30 novembre 2026.",
+         "stats": [("1 477 469", "personnes inscrites au Québec"), ("543 525", "d'entre elles ont déjà eu une réclamation approuvée"),
+                   ("5 886", "fournisseurs de soins participants au Québec"), ("5 350 103", "personnes inscrites au Canada")],
          "after": "Source : statistiques sur les demandes au Régime canadien de soins dentaires, canada.ca, mises à jour chaque semaine."},
     ],
     "faq_label": "Questions", "faq_title": "Ce qu'on demande le plus sur le RCSD.",
@@ -194,13 +189,11 @@ FR = {
         ("Combien vais-je payer chez le dentiste avec le RCSD ?", "Votre quote-part est de 0 %, 40 % ou 60 % du tarif du RCSD selon le revenu familial, plus tout écart entre les honoraires de votre dentiste et ce tarif. Le calculateur de cette page l'estime pour une visite type."),
         ("Le RCSD couvre-t-il les broches, l'Invisalign ou les implants ?", "Non. Les services d'orthodontie ne sont pas offerts par le RCSD pour le moment, et les implants ne figurent pas parmi les soins couverts."),
         ("Quelle est la différence entre la RAMQ et le RCSD ?", "La RAMQ est le régime du Québec : elle couvre certains soins dentaires pour les enfants de moins de 10 ans et les prestataires d'une aide financière, et paie d'abord ce qu'elle couvre. Le RCSD est fédéral et peut couvrir les soins que la RAMQ ne couvre pas, comme le nettoyage, pour les personnes admissibles."),
-        ("Tous les dentistes acceptent-ils le RCSD ?", "Non, mais la plupart : au Québec, 5 866 fournisseurs de soins participaient au 31 octobre 2026. Demandez à la clinique avant de réserver, ou utilisez l'outil de recherche de fournisseurs de la Sun Life."),
+        ("Tous les dentistes acceptent-ils le RCSD ?", "Non, mais la plupart : au Québec, 5 886 fournisseurs de soins participaient au 30 novembre 2026. Demandez à la clinique avant de réserver, ou utilisez l'outil de recherche de fournisseurs de la Sun Life."),
         ("Mon dentiste peut-il facturer plus que ce que paie le RCSD ?", "Oui. Les tarifs du RCSD sont souvent inférieurs au guide de l'ACDQ. Si les honoraires de la clinique sont plus élevés, vous payez la différence, en plus de votre quote-part."),
         ("Quand dois-je renouveler le RCSD ?", "Chaque année, au printemps. En 2026, la période de renouvellement allait du 15 avril au 1er juin, et la couverture des personnes qui n'ont pas renouvelé a pris fin le 30 juin."),
+        ("Comment ajouter le calculateur RCSD au site d'une clinique dentaire ?", "SSS l'installe sans frais pendant un appel de 30 minutes avec le propriétaire ou le gestionnaire. Il porte le nom et les couleurs de la clinique, et son bouton mène à votre prise de rendez-vous. [Voir la version pour les cliniques dentaires](/rcsd/)."),
     ],
-    "clinic": {"title": "Vous dirigez une clinique dentaire ? Mettez ce calculateur sur votre site, gratuitement.",
-               "body": "Le même calculateur, au nom et aux couleurs de votre clinique, avec votre lien de prise de rendez-vous. SSS l'installe pendant un appel de 30 minutes.",
-               "cta": ("/rcsd/", "Voir la version pour les cliniques")},
     "sources_label": "Sources",
     "sources": [
         ("Êtes-vous admissible, canada.ca", "https://www.canada.ca/fr/services/prestations/dentaire/regime-soins-dentaires/admissibilite.html"),
@@ -210,287 +203,56 @@ FR = {
         ("Services dentaires, RAMQ", "https://www.ramq.gouv.qc.ca/fr/citoyens/assurance-maladie/services-dentaires"),
     ],
     "disclaimer": "SSS est une agence de marketing pour cliniques dentaires. Cette page est de l'information générale, pas un avis, et n'est pas affiliée au gouvernement du Canada.",
-    "footer_tag": "Marketing dentaire, mesuré au fauteuil.",
-    "footer_nav": [("/", "Accueil"), ("/tarifs/", "Tarifs"), ("/rcsd/", "Calculateur RCSD pour cliniques"), ("/cdcp-calculator/", "English")],
-    "footer_contact": [("mailto:info@sss.marketing", "info@sss.marketing"), ("/#contact", "Réserver un appel")],
-    "nav_label": "Navigation", "contact_label": "Contact",
-    "legal": "© 2026 SSS Marketing. Tous droits réservés. Mesure d'audience anonyme, sans témoins.",
-    "app_name": "Calculateur d'admissibilité et de quote-part RCSD",
+    "app_name": "Calculateur d'admissibilité et de quote-part RCSD", "app_audience": "Patients et cliniques dentaires au Québec et au Canada",
+    "og_image": "/rcsd/og-image.png",
 }
 
-EXTRA_CSS = """
-/* Patient guide additions */
-.verified{margin-top:22px;font-size:14px;color:var(--ink-2)}
-.calc-note{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:44em}
-.criteria-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sec-after{margin-top:32px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:44em}
-.tbl{width:100%;max-width:880px;border-collapse:collapse;border-top:1px solid var(--tan);font-variant-numeric:tabular-nums}
-.tbl th,.tbl td{text-align:left;padding:16px 20px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.tbl th{font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--tan-deep)}
-.tbl td{font-size:17px}
-.tbl td:first-child{font-family:var(--display);font-size:19px}
-.example{margin-top:40px;max-width:880px}
-.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:14px}
-.example dl{display:grid;grid-template-columns:minmax(0,14em) 1fr;border-top:1px solid var(--rule)}
-.example dt,.example dd{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.example dt{color:var(--ink-2)}
-.cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 10px}
-.cov-col li{padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan);counter-reset:s}
-.step{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
-.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:10px}
-.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:10px}
-.step p{font-size:16px;line-height:1.6;color:var(--ink-2)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.stat{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
-.stat-n{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:lining-nums tabular-nums}
-.stat-l{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-.text-link{border-bottom:1px solid var(--tan);padding-bottom:2px;transition:border-color .2s var(--ease)}
-.text-link:hover{border-bottom-color:var(--ink)}
-.sources{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
-.sources h2{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);margin-bottom:12px;font-family:var(--body)}
-.sources li{font-size:15px;line-height:1.5;padding:4px 0}
-.sources a{border-bottom:1px solid var(--rule)}
-.sources a:hover{border-bottom-color:var(--ink)}
-.disclaimer{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
-.crumbs{font-size:13px;color:var(--ink-2);margin-bottom:20px}
-.crumbs a{border-bottom:1px solid var(--rule)}
-.crumbs span[aria-hidden]{margin:0 8px;color:var(--tan-deep)}
-@media(max-width:1024px){
-  .criteria-grid--4{grid-template-columns:1fr 1fr}
-  .criteria-grid--4 .criteria-cell:nth-child(3){border-left:none;padding-left:0}
-  .cov-grid,.stats{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr}
-}
-@media(max-width:760px){
-  .criteria-grid--4,.cov-grid,.stats{grid-template-columns:1fr}
-  .criteria-grid--4 .criteria-cell{border-left:none;padding-left:0}
-  .example dl{grid-template-columns:1fr}
-  .example dt{border-bottom:none;padding-bottom:0}
-  .tbl th,.tbl td{padding-right:12px}
-  .tbl td,.tbl td:first-child{font-size:16px}
-}
-"""
 
-def base_css():
-    s = (ROOT / "cdcp/index.html").read_text(encoding="utf-8")
-    m = re.search(r"<style>(.*?)</style>", s, re.S)
-    return m.group(1).rstrip() + "\n" + EXTRA_CSS
-
-
-def jsonld(c):
-    url = SITE + c["path"]
-    graph = [
-        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": c["title"], "description": c["desc"],
-         "inLanguage": c["hreflang"], "dateModified": FACTS["verified_iso"],
-         "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "SSS Marketing"},
-         "publisher": {"@id": SITE + "/#org"},
-         "about": {"@type": "GovernmentService", "name": "Canadian Dental Care Plan" if c["lang"] == "en" else "Régime canadien de soins dentaires",
-                   "provider": {"@type": "GovernmentOrganization", "name": "Government of Canada" if c["lang"] == "en" else "Gouvernement du Canada"},
-                   "areaServed": {"@type": "Country", "name": "Canada"}},
-         "breadcrumb": {"@id": url + "#crumbs"}},
-        {"@type": "BreadcrumbList", "@id": url + "#crumbs",
-         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(c["crumbs"])]},
-        {"@type": "WebApplication", "name": c["app_name"], "url": url + "#calculator", "applicationCategory": "FinanceApplication",
-         "operatingSystem": "Any", "inLanguage": c["hreflang"], "isAccessibleForFree": True,
-         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@id": SITE + "/#org"}},
-        {"@type": "Organization", "@id": SITE + "/#org", "name": "SSS Marketing", "url": SITE + "/", "logo": SITE + "/logo-mark@3x.png",
-         "email": "info@sss.marketing"},
-        {"@type": "FAQPage", "@id": url + "#faq",
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
+def build(c):
+    fr = c["lang"] == "fr"
+    path = c["path"]
+    about = {"@type": "GovernmentService", "name": "Régime canadien de soins dentaires" if fr else "Canadian Dental Care Plan",
+             "provider": {"@type": "GovernmentOrganization", "name": "Gouvernement du Canada" if fr else "Government of Canada"},
+             "areaServed": {"@type": "Country", "name": "Canada"}}
+    nodes = [
+        webpage(path, c["lang"], c["title"], c["desc"], FACTS["modified_iso"], about=about, breadcrumb={"@id": SITE + path + "#crumbs"}),
+        breadcrumbs(path, c["crumbs"]),
+        webapp(path, c["lang"], c["app_name"], c["desc"], c["app_audience"]),
+        org_ref(), website(), faqpage(path, c["faq"]),
     ]
-    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
-
-
-def section_html(i, s):
-    out = []
-    out.append(f'<section class="section {"section--surface-b" if i % 2 else "section--paper"}" id="{s["id"]}" aria-labelledby="{s["id"]}-t">')
-    out.append('  <div class="section-rule"></div>\n  <div class="container">')
-    out.append(f'    <div class="section-head fade-in"><span class="num">{i + 2:02d}</span><span class="sep"></span><span>{esc(s["label"])}</span></div>')
-    out.append(f'    <h2 class="section-title fade-in d1" id="{s["id"]}-t">{esc(s["title"])}</h2>')
-    if s.get("lede"):
-        out.append(f'    <p class="section-lede fade-in d2">{esc(s["lede"])}</p>')
-    if "grid" in s:
-        cells = "".join(f'<div class="criteria-cell"><div class="criteria-label">{esc(a)}</div><div class="criteria-value">{esc(b)}</div><p class="criteria-note">{esc(c)}</p></div>' for a, b, c in s["grid"])
-        out.append(f'    <div class="criteria-grid criteria-grid--4 fade-in">{cells}</div>')
-    if "table" in s:
-        t = s["table"]
-        head = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["head"])
-        rows = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
-        out.append(f'    <table class="tbl fade-in"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
-    if "example" in s:
-        items = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in s["example"])
-        out.append(f'    <div class="example fade-in"><h3>{esc(s["example_title"])}</h3><dl>{items}</dl></div>')
-    if "cols" in s:
-        cols = "".join(f'<div class="cov-col"><h3>{esc(h)}</h3><ul>' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul></div>" for h, items in s["cols"])
-        out.append(f'    <div class="cov-grid fade-in">{cols}</div>')
-    if "steps" in s:
-        st = "".join(f'<div class="step"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in s["steps"])
-        out.append(f'    <div class="steps fade-in">{st}</div>')
-    if "stats" in s:
-        st = "".join(f'<div class="stat"><span class="stat-n">{esc(n)}</span><span class="stat-l">{esc(l)}</span></div>' for n, l in s["stats"])
-        out.append(f'    <div class="stats fade-in">{st}</div>')
-    if s.get("after"):
-        out.append(f'    <p class="sec-after fade-in">{esc(s["after"])}</p>')
-    if s.get("link"):
-        href, txt = s["link"]
-        out.append(f'    <p class="sec-after fade-in"><a class="text-link" href="{href}" hreflang="fr">{esc(txt)} &#8594;</a></p>')
-    out.append("  </div>\n</section>")
-    return "\n".join(out)
-
-
-def page(c, css):
-    url = SITE + c["path"]
-    en_url = SITE + (c["path"] if c["lang"] == "en" else c["alt_path"])
-    fr_url = SITE + (c["path"] if c["lang"] == "fr" else c["alt_path"])
-    w = c["widget"]
-    nav_links = "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in c["nav"])
-    crumbs = '<span aria-hidden="true">/</span>'.join(
-        (f'<a href="{p}">{esc(n)}</a>' if i < len(c["crumbs"]) - 1 else f'<span aria-current="page">{esc(n)}</span>')
-        for i, (n, p) in enumerate(c["crumbs"]))
-    sections = "\n\n".join(section_html(i, s) for i, s in enumerate(c["sections"]))
-    nfaq = len(c["sections"]) + 2
-    faq = "\n".join(f'<details><summary>{esc(q)}</summary><div class="faq-a">{esc(a)}</div></details>' for q, a in c["faq"])
-    sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in c["sources"])
-    fnav = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in c["footer_nav"])
-    fcon = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in c["footer_contact"])
-    lh, lhl, lt = c["lang_link"]
-    return f"""<!doctype html>
-<html lang="{c['hreflang']}">
-<head>
-<meta charset="utf-8">
-<script src="/ab.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fefae0">
-<title>{esc(c['title'])}</title>
-<meta name="description" content="{esc(c['desc'])}">
-<meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en-CA" href="{en_url}">
-<link rel="alternate" hreflang="fr-CA" href="{fr_url}">
-<link rel="alternate" hreflang="x-default" href="{en_url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<link rel="shortcut icon" href="/favicon.ico">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SSS">
-<meta property="og:locale" content="{c['locale']}">
-<meta property="og:url" content="{url}">
-<meta property="og:title" content="{esc(c['og_title'])}">
-<meta property="og:description" content="{esc(c['desc'])}">
-<meta property="og:image" content="{SITE}{'/cdcp/og-image.png' if c['lang'] == 'en' else '/rcsd/og-image.png'}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{jsonld(c)}
-</script>
-<style>
-{css}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#main-content">{esc(c['skip'])}</a>
-
-<nav id="nav" aria-label="{'Main' if c['lang'] == 'en' else 'Principal'}">
-  <div class="nav-inner">
-    <a href="{c['home']}" class="nav-logo" aria-label="SSS">
-      <img src="/logo-nav.png" srcset="/logo-nav.png 1x, /logo-nav@2x.png 2x, /logo-nav@3x.png 3x" alt="SSS" width="74" height="30" fetchpriority="high" loading="eager" decoding="async">
-    </a>
-    <div class="nav-links">{nav_links}</div>
-    <div class="nav-right">
-      <a class="nav-lang-link" href="{lh}" hreflang="{lhl}" lang="{lhl}">{esc(lt)}</a>
-      <a href="{c['nav_cta'][0]}" class="cta-nav">{esc(c['nav_cta'][1])}</a>
-    </div>
-  </div>
-</nav>
-
-<main id="main-content">
-<header class="hero" id="top">
-  <div class="container">
-    <div class="hero-left">
-      <p class="crumbs fade-in">{crumbs}</p>
-      <p class="eyebrow label fade-in d1">{esc(c['eyebrow'])}</p>
-      <h1 class="fade-in d2">{esc(c['h1'])}</h1>
-      <p class="hero-sub fade-in d3">{esc(c['sub'])}</p>
-      <p class="verified fade-in d3">{esc(c['verified'])}</p>
-    </div>
-  </div>
-</header>
-
-<section class="section section--surface-b" id="calculator" aria-labelledby="calcTitle">
+    w = dict(c["widget"], note=c["calc_note"])
+    calc = f"""<section class="section section--surface-b" id="calculator" aria-labelledby="calcTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span class="num">01</span><span class="sep"></span><span>{esc(c['calc_kicker'])}</span></div>
+    <div class="section-head fade-in"><span>{esc(c['calc_kicker'])}</span></div>
     <h2 class="calc-title fade-in d1" id="calcTitle">{esc(c['calc_title'])}</h2>
-    <div class="quiz-wrap fade-in d2">
-      <cdcp-calculator data-lang="{w['lang']}" data-province="{w['province']}" data-primary-color="#1B3B36" data-clinic-name="{esc(w['clinic'])}" data-booking-url="{w['booking']}"></cdcp-calculator>
-      <p class="calc-note">{esc(c['calc_note'])}</p>
-    </div>
+{widget_html(w)}
   </div>
-</section>
-
-{sections}
-
-<section class="section section--paper" id="faq" aria-labelledby="faqTitle">
+</section>"""
+    sections = "\n\n".join(section_html(i, s) for i, s in enumerate(c["sections"]))
+    sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in c["sources"])
+    tone = "section--surface-b" if len(c["sections"]) % 2 else "section--paper"
+    faq = f"""<section class="section {tone}" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span class="num">{nfaq:02d}</span><span class="sep"></span><span>{esc(c['faq_label'])}</span></div>
+    <div class="section-head fade-in"><span>{esc(c['faq_label'])}</span></div>
     <h2 class="section-title fade-in d1" id="faqTitle">{esc(c['faq_title'])}</h2>
     <div class="faq fade-in d2">
-{faq}
+{faq_html(c['faq'])}
     </div>
-    <div class="demo-cta fade-in" style="margin-top:56px">
-      <p>{esc(c['clinic']['title'])}</p>
-      <a href="{c['clinic']['cta'][0]}" class="cta-primary">{esc(c['clinic']['cta'][1])}<span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-    </div>
-    <p class="disclaimer" style="margin-top:16px">{esc(c['clinic']['body'])}</p>
     <div class="sources">
       <h2>{esc(c['sources_label'])}</h2>
       <ul>{sources}</ul>
       <p class="disclaimer">{esc(c['disclaimer'])}</p>
     </div>
   </div>
-</section>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-mark"><img src="/logo-mark.png" srcset="/logo-mark.png 1x, /logo-mark@2x.png 2x, /logo-mark@3x.png 3x" alt="SSS" width="148" height="61" loading="lazy" decoding="async"></div>
-        <p class="footer-brand-tag">{esc(c['footer_tag'])}</p>
-      </div>
-      <div class="footer-col"><div class="footer-col-label">{esc(c['nav_label'])}</div><ul>{fnav}</ul></div>
-      <div class="footer-col"><div class="footer-col-label">{esc(c['contact_label'])}</div><ul>{fcon}</ul></div>
-    </div>
-    <div class="footer-legal">{esc(c['legal'])}</div>
-  </div>
-</footer>
-
-<script>
-(function(){{
-  var nav=document.getElementById("nav"),ticking=false;
-  window.addEventListener("scroll",function(){{if(!ticking){{requestAnimationFrame(function(){{nav.classList.toggle("scrolled",window.scrollY>24);ticking=false;}});ticking=true;}}}},{{passive:true}});
-  var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add("visible");io.unobserve(e.target);}}}});}},{{threshold:0.12,rootMargin:"0px 0px -40px 0px"}});
-  document.querySelectorAll(".fade-in").forEach(function(el){{io.observe(el);}});
-}})();
-</script>
-<script src="/s.js" defer></script>
-<script src="/embed/index.js?v=426e506d" defer></script>
-</body>
-</html>
-"""
+</section>"""
+    return shell(dict(c, generator="tools/build_cdcp_guides.py", nodes=nodes, body="\n\n".join([calc, sections, faq]), widget=True))
 
 
 def main():
-    css = base_css()
-    for c in (EN, FR):
-        out = ROOT / c["path"].strip("/") / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(c, css), encoding="utf-8")
-        print("wrote", out.relative_to(ROOT))
+    for c in (EN, french(FR)):
+        write(c["path"], build(c))
 
 
 if __name__ == "__main__":
