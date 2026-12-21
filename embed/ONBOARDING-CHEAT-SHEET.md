@@ -64,4 +64,4 @@ The universal fallback — works anywhere an iframe is allowed:
 - **"French?"** Change `data-lang="en"` to `"fr"` (or `lang=fr` in the iframe URL). Paste one per language page.
 - **"Is patient data stored?"** No. Answers never leave the visitor's browser.
 - **"What are the dollar figures?"** 2026 provincial fee-guide bundles vs the federal CDCP grid for three common visits — labelled on the widget as estimates, not quotes.
-- **"What's the badge?"** "Powered by SSS Marketing" — the only thing we ask for in exchange for the free widget. It links to us; everything else is their brand.
+- **"What's the badge?"** "Powered by SSS Dental Marketing" ("Propulsé par SSS Marketing dentaire" in French) — the only thing we ask for in exchange for the free widget. It links to our calculator page; everything else is their brand.

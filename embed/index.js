@@ -134,7 +134,7 @@
       provNames: { QC:"Quebec", ON:"Ontario", BC:"British Columbia", AB:"Alberta", NS:"Nova Scotia", NB:"New Brunswick", PE:"Prince Edward Island", MB:"Manitoba", SK:"Saskatchewan", NL:"Newfoundland and Labrador", YT:"Yukon", NT:"Northwest Territories", NU:"Nunavut" },
       money: function (n) { return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
       money0: function (n) { var r = Math.round(n); return "$" + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ","); },
-      powered: "Powered by SSS Marketing",
+      powered: "Powered by SSS Dental Marketing",
       poweredHover: "Get this calculator for your clinic"
     },
     fr: {
@@ -207,7 +207,7 @@
       provNames: { QC:"Québec", ON:"Ontario", BC:"Colombie-Britannique", AB:"Alberta", NS:"Nouvelle-Écosse", NB:"Nouveau-Brunswick", PE:"Île-du-Prince-Édouard", MB:"Manitoba", SK:"Saskatchewan", NL:"Terre-Neuve-et-Labrador", YT:"Yukon", NT:"Territoires du Nord-Ouest", NU:"Nunavut" },
       money: function (n) { return n.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " $"; },
       money0: function (n) { var r = Math.round(n); return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " $"; },
-      powered: "Propulsé par SSS Marketing",
+      powered: "Propulsé par SSS Marketing dentaire",
       poweredHover: "Obtenez ce calculateur pour votre clinique"
     }
   };
@@ -215,7 +215,15 @@
     en: "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/apply.html",
     fr: "https://www.canada.ca/fr/services/prestations/dentaire/regime-soins-dentaires/demande.html"
   };
-  var SSS_URL = "https://sss.marketing?utm_source=cdcp_widget&utm_medium=embed&utm_campaign=powered_by";
+  // Where the badge leads. The address in the page is the clean one; the campaign tags are added
+  // at the moment of the click, so /s.js still counts badge visits.
+  // If a clinic (or Google's rules on widget links) calls for it, set BADGE_REL to "noopener nofollow".
+  var SSS_URL = {
+    en: "https://sss.marketing/en/cdcp-calculator-for-clinics/",
+    fr: "https://sss.marketing/calculateur-rcsd/"
+  };
+  var BADGE_TAGS = "?utm_source=cdcp_widget&utm_medium=embed&utm_campaign=powered_by";
+  var BADGE_REL = "noopener";
 
   /* ---------- color helpers (white-label theming) ---------- */
 
@@ -510,8 +518,15 @@
 
     var ft = el("div", "ft");
     var badge = el("a", "sss");
-    badge.href = SSS_URL;
-    badge.target = "_blank"; badge.rel = "noopener noreferrer";
+    var badgeUrl = SSS_URL[this._cfg.lang];
+    badge.href = badgeUrl;
+    badge.target = "_blank"; badge.rel = BADGE_REL;
+    function tagBadge() {
+      badge.href = badgeUrl + BADGE_TAGS;
+      setTimeout(function () { badge.href = badgeUrl; }, 0);
+    }
+    badge.addEventListener("click", tagBadge);
+    badge.addEventListener("auxclick", tagBadge);
     badge.setAttribute("aria-label", T.powered);
     badge.innerHTML = SEAL;
     var b1 = el("span", "base", T.powered);

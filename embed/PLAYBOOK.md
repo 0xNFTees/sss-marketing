@@ -50,4 +50,4 @@ One page. Everything lives at `sss.marketing/embed/` and in the repo folder `emb
 - **Never hand-edit snippets or URL-encode anything** — kit.html does it.
 - The widget updates for every clinic at once when `index.js` is redeployed; clinics never reinstall.
 - Figures are 2026 fee-guide bundles vs the CDCP grid, labelled as estimates. Non-Quebec bundles are as supplied — verify before heavy promotion.
-- The "Powered by SSS Marketing" badge is the price of free. If a clinic asks to remove it, that's a paid conversation.
+- The "Powered by SSS Dental Marketing" badge is the price of free. If a clinic asks to remove it, that's a paid conversation.

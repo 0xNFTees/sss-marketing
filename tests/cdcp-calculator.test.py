@@ -69,8 +69,8 @@ def page_errors(pg, store):
 with sync_playwright() as p:
     b = p.chromium.launch()
 
-    # ---- /rcsd (fr) and /cdcp (en): component present, full math grid on /cdcp ----
-    for path, lang in [("/rcsd/index.html", "fr"), ("/cdcp/index.html", "en")]:
+    # ---- clinic pages, fr and en: component present, full math grid on the English one ----
+    for path, lang in [("/rcsd/index.html", "fr"), ("/en/cdcp-calculator-for-clinics/index.html", "en")]:
         errs = []
         pg = b.new_page(viewport={"width": 1280, "height": 950}); page_errors(pg, errs)
         pg.goto(BASE + path); pg.wait_for_timeout(900)
@@ -81,11 +81,19 @@ with sync_playwright() as p:
         run_flow(pg, [1, 0, 0, 0])
         t = sh_text(pg)
         ok(path + ": qualified result reached (100%)", ("100" in t) and ("canada.ca" in widget(pg).evaluate("el=>el.shadowRoot.innerHTML")))
-        ok(path + ": booking CTA points at /#contact",
-           widget(pg).evaluate("el=>[...el.shadowRoot.querySelectorAll('a')].some(a=>a.getAttribute('href')&&a.getAttribute('href').indexOf('/#contact')===0)"))
-        ok(path + ": QC pre-selected", widget(pg).evaluate("el=>el.shadowRoot.querySelector('#cdcp-prov').value") == "QC")
-        ok(path + ": powered-by badge links to sss.marketing with utm",
-           widget(pg).evaluate("el=>{const a=el.shadowRoot.querySelector('.sss');return a&&a.href.includes('sss.marketing')&&a.href.includes('utm_source=cdcp_widget')}"))
+        home = "/en/#contact" if lang == "en" else "/#contact"
+        ok(path + ": booking CTA points at " + home,
+           widget(pg).evaluate("(el,h)=>[...el.shadowRoot.querySelectorAll('a')].some(a=>(a.getAttribute('href')||'').indexOf(h)===0)", home))
+        prov = "ON" if lang == "en" else "QC"
+        ok(path + ": " + prov + " pre-selected", widget(pg).evaluate("el=>el.shadowRoot.querySelector('#cdcp-prov').value") == prov)
+        badge = widget(pg).evaluate("el=>{const a=el.shadowRoot.querySelector('.sss');return {href:a.getAttribute('href'),rel:a.rel,target:a.target,text:a.querySelector('.base').textContent}}")
+        want = {"en": ("https://sss.marketing/en/cdcp-calculator-for-clinics/", "Powered by SSS Dental Marketing"),
+                "fr": ("https://sss.marketing/calculateur-rcsd/", "Propulsé par SSS Marketing dentaire")}[lang]
+        ok(path + ": badge is a clean link to our page, new tab, noopener",
+           (badge["href"], badge["text"]) == want and badge["rel"] == "noopener" and badge["target"] == "_blank", badge)
+        opened = widget(pg).evaluate("el=>new Promise(r=>{const a=el.shadowRoot.querySelector('.sss');document.addEventListener('click',e=>{const seen=a.href;e.preventDefault();setTimeout(()=>r([seen,a.getAttribute('href')]),20)},{once:true});a.click()})")
+        ok(path + ": a badge click carries the campaign tags, then the clean link comes back",
+           opened[0].startswith(want[0] + "?utm_source=cdcp_widget") and opened[1] == want[0], opened)
         rn = widget(pg).evaluate("el=>{const c=el.shadowRoot.querySelector('.renew');return c?c.textContent:''}")
         ok(path + ": annual renewal card on the result (June 1 / June 30 / 1-833 line)",
            ("1\u2011833\u2011537\u20114342" in rn) and (("June 1" in rn and "June 30" in rn) if lang == "en" else ("1er juin" in rn and "30 juin" in rn)), rn[:160])
@@ -110,7 +118,7 @@ with sync_playwright() as p:
     for tier_idx, tier_id in [(1, "band70"), (2, "band80")]:
         errs = []
         pg = b.new_page(viewport={"width": 1280, "height": 950}); page_errors(pg, errs)
-        pg.goto(BASE + "/cdcp/index.html"); pg.wait_for_timeout(800)
+        pg.goto(BASE + "/en/cdcp-calculator-for-clinics/index.html"); pg.wait_for_timeout(800)
         run_flow(pg, [1, 0, tier_idx, 0])
         widget(pg).evaluate("(el)=>{const s=el.shadowRoot.querySelector('#cdcp-prov');s.value='ON';s.dispatchEvent(new Event('change'))}")
         pg.wait_for_timeout(150)
@@ -123,7 +131,7 @@ with sync_playwright() as p:
         pg.close()
 
     pg = b.new_page(viewport={"width": 1280, "height": 950})
-    pg.goto(BASE + "/cdcp/index.html"); pg.wait_for_timeout(800)
+    pg.goto(BASE + "/en/cdcp-calculator-for-clinics/index.html"); pg.wait_for_timeout(800)
     sh_click_opt(pg, 0)  # insurance yes
     ok("/cdcp: insurance branch is ineligible-with-booking", "Private insurance" in sh_text(pg))
     widget(pg).evaluate("el=>{const g=[...el.shadowRoot.querySelectorAll('.ghost')];g[g.length-1].click()}"); pg.wait_for_timeout(250)
@@ -168,7 +176,7 @@ with sync_playwright() as p:
     pg.close()
 
     # ---- mobile: no horizontal overflow with the component open ----
-    for path in ["/rcsd/index.html", "/cdcp/index.html"]:
+    for path in ["/rcsd/index.html", "/en/cdcp-calculator-for-clinics/index.html"]:
         pg = b.new_page(viewport={"width": 360, "height": 800})
         pg.goto(BASE + path); pg.wait_for_timeout(900)
         run_flow(pg, [1, 0, 0, 0])
