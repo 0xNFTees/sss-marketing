@@ -1462,7 +1462,11 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.getElemen
       return s;
     })();
 
+    // Days with no calls, every year ('MM-DD'), even when the calendar says they are free.
+    var CLOSED_DAYS = ['12-25','01-01'];
+
     function slotsForDay(day){
+      if(CLOSED_DAYS.indexOf(dateKey(day).slice(5)) !== -1) return [];
       if(API_ENABLED){
         var key = dateKey(day);
         return API_BY_DATE[key] || [];

@@ -174,6 +174,20 @@ async def time_zones(b):
         await pg.context.close()
 
 
+async def holidays(b, path):
+    # Thursday Dec 24 2026, 18:00 in Montreal. The service offers Friday the 25th and Jan 1; the page must not.
+    pg = await open_page(b, path, Api(), now=datetime.datetime(2026, 12, 24, 23, 0, tzinfo=datetime.timezone.utc))
+    await pg.wait_for_selector("#bookingTimes button.bk-time")
+    days = "els => els.map(e => [e.textContent.match(/\\d+/)[0], !e.disabled])"
+    week = await pg.eval_on_selector_all("#bookingDays button", days)
+    ok(f"{path} skips Dec 25 to the next open week, Jan 1 closed", [d for d, on in week if on] == ["28", "29", "31"], week)
+    await pg.click("#bookingPrev")
+    await pg.wait_for_timeout(300)
+    week = await pg.eval_on_selector_all("#bookingDays button", days)
+    ok(f"{path} Dec 25 can't be picked", len(week) == 7 and not dict(week)["25"], week)
+    await pg.context.close()
+
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -182,7 +196,7 @@ async def main():
             jobs += [loads(b, path, "healthy", ["ok"], 1), loads(b, path, "one dropped request", ["drop", "ok"], 2),
                      loads(b, path, "HTML error page", ["html", "ok"], 2), loads(b, path, "server_error", ["error:server_error", "ok"], 2),
                      down_then_retry(b, path), book(b, path, ["ok"], booked), book(b, path, ["drop"], dropped),
-                     book(b, path, ["error:slot_taken"], taken)]
+                     book(b, path, ["error:slot_taken"], taken), holidays(b, path)]
         jobs += [never_answers(b, "/"), never_answers(b, "/en/")]
         gate = asyncio.Semaphore(8)
 
