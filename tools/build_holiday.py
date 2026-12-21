@@ -18,10 +18,10 @@ button clicks and the booking count toward the campaign):
     https://sss.marketing/fetes/?utm_source=outreach&utm_medium=email&utm_campaign=fetes-2026
     https://sss.marketing/en/holidays/?utm_source=outreach&utm_medium=email&utm_campaign=fetes-2026
 """
-import html, json, re, pathlib
+import html, json, re
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://sss.marketing"
+from site_common import ROOT, SITE, set_head_links, strip_site_links
+
 PATH = {"fr": "/fetes/", "en": "/en/holidays/"}
 OUT = {"fr": ROOT / "fetes" / "index.html", "en": ROOT / "en" / "holidays" / "index.html"}
 
@@ -230,7 +230,6 @@ def build():
     # ---- head ----
     head = re.sub(r'<!-- JSON-LD.*?</script>\s*', "", head, flags=re.S)
     head = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', "", head)
-    head = head.replace('href="favicon.', 'href="/favicon.').replace('href="logo-nav.png"', 'href="/logo-nav.png"')
     head = one(head, 'location.replace("/en/"', 'location.replace("/en/holidays/"')
     head = one(head, '<meta name="format-detection"', '<meta name="robots" content="noindex">\n<meta name="format-detection"')
     head = one(head, "</head>", EXTRA_CSS + "</head>")
@@ -261,6 +260,8 @@ def build():
     contact = one(contact, '<section class="section section--paper" id="contact" aria-label="Réservation">\n  <div class="container">\n',
                   '<section class="section section--paper hx-book" id="contact" aria-label="Réservation">\n  <div class="container">\n' + book_head)
 
+    # ---- one-goal page: no link columns in the footer ----
+    tail = strip_site_links(tail)
     # ---- footer links to homepage sections ----
     tail = re.sub(r'href="#(services|process|pricing|team)"', r'href="/#\1" data-href-en="/en/#\1"', tail)
     # ---- scripts ----
@@ -286,7 +287,7 @@ def build():
             p = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*(">)' % prop, lambda m: m.group(1) + html.escape(d["metaTitle"]) + m.group(2), p, count=1)
         for prop in ("og:description", "twitter:description"):
             p = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*(">)' % prop, lambda m: m.group(1) + html.escape(d["metaDesc"]) + m.group(2), p, count=1)
-        p = re.sub(r'(<link rel="canonical" href=")[^"]*(">)', lambda m: m.group(1) + SITE + PATH[lg] + m.group(2), p, count=1)
+        p = set_head_links(p, PATH[lg])
         p = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', lambda m: m.group(1) + SITE + PATH[lg] + m.group(2), p, count=1)
         # visible text, so the page reads right before (and without) JavaScript
         p = re.sub(r'(<(\w+)\b[^>]*\sdata-i="([^"]+)"[^>]*>)([^<]*)(</\2>)',

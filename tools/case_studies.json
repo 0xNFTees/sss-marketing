@@ -1,0 +1,20 @@
+[
+  {
+    "published": false,
+    "clinic": "Clinique dentaire La Cité",
+    "clinic_url": "https://www.cliniquedentairelacite.com/",
+    "city": {"fr": "Montréal", "en": "Montreal"},
+    "period": {"fr": null, "en": null},
+    "approved_by": null,
+    "approved_on": null,
+    "starting_point": {"fr": null, "en": null},
+    "what_we_did": {"fr": [], "en": []},
+    "results": [
+      {"label": {"fr": "Clics de réservation par mois", "en": "Booking clicks per month"}, "before": null, "after": null, "source": {"fr": null, "en": null}},
+      {"label": {"fr": "Demandes par mois", "en": "Enquiries per month"}, "before": null, "after": null, "source": {"fr": null, "en": null}},
+      {"label": {"fr": "Avis Google", "en": "Google reviews"}, "before": null, "after": null, "source": {"fr": null, "en": null}}
+    ],
+    "google_budget": {"fr": null, "en": null},
+    "what_did_not_work": {"fr": null, "en": null}
+  }
+]
