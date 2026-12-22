@@ -232,7 +232,8 @@ def build():
     head = re.sub(r'<link rel="alternate" hreflang[^>]*>\s*', "", head)
     head = one(head, 'location.replace("/en/"', 'location.replace("/en/holidays/"')
     head = one(head, '<meta name="format-detection"', '<meta name="robots" content="noindex">\n<meta name="format-detection"')
-    head = one(head, "</head>", EXTRA_CSS + "</head>")
+    look = '<link rel="stylesheet" href="/look.css">\n'   # stays last, after this page's own styles
+    head = one(head, look + "</head>", EXTRA_CSS + look + "</head>")
 
     # ---- nav: logo, language, one button ----
     nav = re.sub(r'\s*<div class="nav-links">.*?</div>', "", nav, flags=re.S)

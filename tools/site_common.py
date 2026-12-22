@@ -400,6 +400,7 @@ def shell(c):
 <style>
 {css()}
 </style>
+<link rel="stylesheet" href="/look.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">{esc(u['skip'])}</a>

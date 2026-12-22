@@ -37,6 +37,15 @@ html[data-mode="dark"]:root :is(.final,footer,.on-forest,.demo-cta){--paper:#F3F
 html[data-mode="dark"]:root :is(.final,footer,.on-forest){background:var(--navy)}
 html[data-mode="dark"]:root .tier{background:var(--paper)}
 
+/* look.css blocks */
+html[data-mode="dark"]:root{--block:#17344D;--night:#12293E}
+html[data-mode="dark"]:root .hero-sheet{background:#12293E}
+html[data-mode="dark"]:root .final{background:#17344D}
+html[data-mode="dark"]:root .contact-flow{background:var(--surface-a)}
+html[data-mode="dark"]:root .pv--search{background:#071421}
+
+html[data-mode="dark"]:root .hx-sticky{color:#0B1C2C}
+
 /* form fields */
 html[data-mode="dark"]:root :is(.booking-field input,.booking-field textarea,.booking-field select){border-color:rgba(234,243,250,0.38)}
 html[data-mode="dark"]:root :is(.booking-field input,.booking-field textarea):focus{border-color:var(--forest);background:var(--surface-b)}
