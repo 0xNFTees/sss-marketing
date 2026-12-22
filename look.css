@@ -166,7 +166,7 @@ h1,h2,h3,h4,.h2,.final-title,.pricing-statement,.council-title,.team-name,.stage
 .final-title{font-size:clamp(42px,6.4vw,96px);line-height:.98;letter-spacing:-.035em!important}
 .audit-list li,.final .audit-list li{display:block;letter-spacing:0}
 .final:has(+ #contact){padding-bottom:clamp(56px,6vw,88px)}
-.final + #contact{padding-top:0;display:flow-root;background:linear-gradient(var(--block) 0 97px,var(--paper) 97px)}
+.final + #contact{margin-top:-1px;padding-top:0;display:flow-root;background:linear-gradient(var(--block) 0 97px,var(--paper) 97px)}
 .final + #contact .contact-flow{position:relative}
 .contact-flow{background:var(--surface-a);border-radius:20px;padding:clamp(24px,3.6vw,52px);box-shadow:var(--lift)}
 .bk-month{font-weight:700;letter-spacing:-.03em}
