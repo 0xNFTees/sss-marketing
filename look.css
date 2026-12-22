@@ -253,3 +253,25 @@ html{accent-color:var(--forest);caret-color:var(--forest)}
 .step-title,.hero h1 .h1-b,.hx-h1b{letter-spacing:0!important}
 .calc-title{font-weight:700;font-size:clamp(28px,3vw,44px);margin-bottom:32px}
 .nb{white-space:nowrap}
+
+/* ---------- touch: 44px targets, and 16px fields so iPhones do not zoom in ---------- */
+html{scroll-padding-top:96px}
+a,button,summary{touch-action:manipulation}
+@media(max-width:760px),(pointer:coarse){
+  .booking-field input,.booking-field textarea,.booking-field select{font-size:16px!important}
+  .cta-nav,.btn--nav{display:inline-flex!important;align-items:center;min-height:44px}
+  .nav-logo,.lang-btn,.nav-lang-link,.lang a{position:relative}
+  .nav-logo::before,.lang-btn::before,.nav-lang-link::before,.lang a::before{content:'';position:absolute;inset-inline:-3px;top:50%;height:44px;transform:translateY(-50%)}
+  .bk-arrow{width:44px!important;height:44px!important}
+  footer ul{gap:0!important}
+  footer li{margin:0!important;padding:0!important}
+  footer li a{display:inline-flex;align-items:center;min-height:44px}
+  .sources li{margin:0!important;padding:0!important}
+  .sources li a{display:inline-block;padding:12px 0;border:0;text-decoration:underline;text-underline-offset:4px}
+  .hero-try,.pricing-mail,.textlink,.offer-stat-src a,.svc-links a,.sec-after > a:only-child{position:relative}
+  .hero-try::after,.pricing-mail::after,.textlink::after,.offer-stat-src a::after,.svc-links a::after,.sec-after > a:only-child::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}
+@media(max-width:350px){.cta-nav{padding-inline:10px!important}}
+footer .footer-col-label{color:#2BB3A3!important}
+.cta-nav,.btn--nav{white-space:nowrap}
+@media(max-width:760px){.btn--nav{padding-inline:14px!important;font-size:13px}}
