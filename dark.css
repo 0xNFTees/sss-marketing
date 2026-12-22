@@ -1,0 +1,55 @@
+/* sss.marketing dark mode. Applied when /dark.js sets data-mode="dark" on <html>.
+   Same layout and copy; colours only. ":root" in the selectors makes these rules win over the cream and
+   blue ones in each page, wherever this file is linked. Printing always uses the light page. */
+
+/* the button (hidden without JavaScript, since it could not work) */
+.mode-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -8px;flex-shrink:0;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
+html[data-mode] .mode-btn{display:inline-flex}
+.mode-btn:hover{color:var(--forest)}
+.mode-btn svg{display:block;width:20px;height:20px}
+.mode-btn .mode-sun,html[data-mode="dark"] .mode-btn .mode-moon{display:none}
+html[data-mode="dark"] .mode-btn .mode-sun{display:block}
+
+@media screen{
+html[data-mode="dark"]:root{
+  color-scheme:dark;
+  --paper:#0B1C2C;
+  --surface-a:#12293E;
+  --surface-b:#0F2334;
+  --sage:#17344D;
+  --tan:#2BB3A3;
+  --tan-deep:#5CCFC0;   /* small labels */
+  --ink:#EAF3FA;
+  --forest:#86C1EE;     /* buttons (dark text on it), accent text, selected states */
+  --navy:#071421;
+  --ink-2:rgba(234,243,250,0.78);
+  --ink-soft:rgba(234,243,250,0.78);
+  --paper-2:rgba(255,255,255,0.82);
+  --rule:rgba(234,243,250,0.18);
+  --rule-soft:rgba(234,243,250,0.12);
+  --rule-on-forest:rgba(255,255,255,0.22);
+}
+html[data-mode="dark"]:root :is(#nav,nav.nav){background:rgba(11,28,44,0.94)}
+html[data-mode="dark"]:root .nav-logo img{filter:brightness(0) invert(1)}
+
+/* panels that are dark in both modes keep their own light text and blue accents */
+html[data-mode="dark"]:root :is(.final,footer,.on-forest,.demo-cta){--paper:#F3F8FC;--forest:#1F6FB2;--tan-deep:#0B7268}
+html[data-mode="dark"]:root :is(.final,footer,.on-forest){background:var(--navy)}
+html[data-mode="dark"]:root .tier{background:var(--paper)}
+
+/* form fields */
+html[data-mode="dark"]:root :is(.booking-field input,.booking-field textarea,.booking-field select){border-color:rgba(234,243,250,0.38)}
+html[data-mode="dark"]:root :is(.booking-field input,.booking-field textarea):focus{border-color:var(--forest);background:var(--surface-b)}
+html[data-mode="dark"]:root .booking-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23eaf3fa' stroke-width='1.2'/%3E%3C/svg%3E")}
+html[data-mode="dark"]:root .booking-field.is-error :is(input,textarea,select){border-color:#FFB4AB}
+html[data-mode="dark"]:root .booking-form-status:not(.is-info){color:#FFB4AB}
+html[data-mode="dark"]:root .never-x::before{border-color:var(--paper)}
+
+/* The calculator demo keeps its own colours: it shows what a clinic's site would show. */
+
+/* pen marks on the team photo stay the same: the photo does not change */
+html[data-mode="dark"]:root .tp-frame{--forest:#1F6FB2}
+}
+
+/* smallest phones: make room for the switch */
+@media(max-width:350px){.nav-right{gap:8px!important}#nav .nav-inner{gap:8px;padding:0 14px}#nav .cta-nav{padding:11px 10px;font-size:13px}#nav .lang-btn{padding:8px 2px}}

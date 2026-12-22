@@ -372,6 +372,8 @@ def shell(c):
 <head>
 <meta charset="utf-8">
 <script src="/ab.js"></script>
+<script src="/dark.js"></script>
+<link rel="stylesheet" href="/dark.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fefae0">
 <title>{esc(c['title'])}</title>
@@ -410,6 +412,7 @@ def shell(c):
     <div class="nav-links">{nav_links}</div>
     <div class="nav-right">
       <a class="nav-lang-link" href="{ohref}" hreflang="{olang}" lang="{olang}">{olabel}</a>
+      <button type="button" class="mode-btn"><svg class="mode-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="mode-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.3 4.3l1.2 1.2M14.5 14.5l1.2 1.2M4.3 15.7l1.2-1.2M14.5 5.5l1.2-1.2"/></svg></button>
       <a href="{nav_h}" class="cta-nav">{esc(nav_t)}</a>
     </div>
   </div>
