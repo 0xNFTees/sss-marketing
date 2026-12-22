@@ -29,7 +29,6 @@ html[data-mode="dark"]:root{
   --rule-soft:rgba(234,243,250,0.12);
   --rule-on-forest:rgba(255,255,255,0.22);
 }
-html[data-mode="dark"]:root :is(#nav,nav.nav){background:rgba(11,28,44,0.94)}
 html[data-mode="dark"]:root .nav-logo img{filter:brightness(0) invert(1)}
 
 /* panels that are dark in both modes keep their own light text and blue accents */
@@ -38,7 +37,7 @@ html[data-mode="dark"]:root :is(.final,footer,.on-forest){background:var(--navy)
 html[data-mode="dark"]:root .tier{background:var(--paper)}
 
 /* look.css blocks */
-html[data-mode="dark"]:root{--block:#17344D;--night:#12293E}
+html[data-mode="dark"]:root{--block:#17344D;--night:#12293E;--bright:#5CCFC0;--lift:none}
 html[data-mode="dark"]:root .hero-sheet{background:#12293E}
 html[data-mode="dark"]:root .final{background:#17344D}
 html[data-mode="dark"]:root .contact-flow{background:var(--surface-a)}

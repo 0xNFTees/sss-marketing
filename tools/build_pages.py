@@ -6,7 +6,7 @@ Look:     tools/site_common.py (page shell) and tools/page.css
 Run:      python3 tools/build_pages.py   (or build_all.py for the whole site)
 """
 import pages_en, pages_fr
-from site_common import (ORG_ID, SITE, breadcrumbs, cta_html, esc, faq_html, faqpage, french, org_ref, section_html, shell, webapp,
+from site_common import (heading, ORG_ID, SITE, breadcrumbs, cta_html, esc, faq_html, faqpage, french, org_ref, section_html, shell, webapp,
                          webpage, website, write)
 
 MODIFIED = "2026-12-21"
@@ -50,8 +50,7 @@ def build(c, lang):
     sections.append(f"""<section class="section {tone(n)}" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>{esc(t['faq'])}</span></div>
-    <h2 class="section-title fade-in d1" id="faqTitle">{esc(c['faq_title'])}</h2>
+    <h2 class="section-title fade-in d1" id="faqTitle">{esc(heading(c['faq_title']))}</h2>
     <div class="faq fade-in d2">
 {faq_html(c['faq'])}
     </div>
@@ -67,8 +66,7 @@ def build(c, lang):
     sections.append(f"""<section class="section {tone(n + 1)}" id="more" aria-labelledby="moreTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>{esc(t['related'])}</span></div>
-    <h2 class="section-title fade-in d1" id="moreTitle">{esc(t['related_title'])}</h2>
+    <h2 class="section-title fade-in d1" id="moreTitle">{esc(heading(t['related_title']))}</h2>
     <div class="related fade-in">{cards}</div>{extra}
   </div>
 </section>""")

@@ -220,7 +220,7 @@ MONTREAL = {
     "area": [("City", "Montréal"), ("AdministrativeArea", "Québec")], "crumb": "Montréal et le Québec",
     "title": "Agence marketing dentaire à Montréal et au Québec | SSS",
     "desc": "Agence de marketing dentaire à Montréal, menée par deux associés qui travaillent en clinique. Google Ads, SEO local, avis. 450 $ par mois par clinique.",
-    "eyebrow": "Montréal · Laval · Rive-Sud · partout au Québec",
+    "eyebrow": "Montréal, Laval, Rive-Sud et partout au Québec",
     "h1": "Agence de marketing dentaire à Montréal,", "h1_em": "menée par deux associés qui travaillent encore en clinique.",
     "sub": "Ici, c'est chez nous. Nous savons comment sonne une réception montréalaise : un appel en français, le suivant en anglais, et une question sur la RAMQ entre les deux.",
     "sections": [

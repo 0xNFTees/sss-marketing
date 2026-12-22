@@ -225,7 +225,7 @@ TORONTO = {
     "area": [("City", "Toronto"), ("AdministrativeArea", "Ontario")], "crumb": "Toronto and Ontario",
     "title": "Dental Marketing for Toronto and Ontario Clinics | SSS",
     "desc": "Google Ads, local SEO and reviews for dental clinics in Toronto and Ontario. RCDSO rules respected, $450 a month per clinic, everything done remotely.",
-    "eyebrow": "Toronto · GTA · Ontario",
+    "eyebrow": "Toronto, the GTA and Ontario",
     "h1": "Dental marketing for Toronto and Ontario clinics.", "h1_em": "From Montreal, over Google Meet.",
     "sub": "We don't have an office in Toronto and we won't pretend to. You get two partners who work in dental clinics, a published price, and ads that respect Ontario's rules.",
     "sections": [
@@ -280,7 +280,7 @@ VANCOUVER = {
     "area": [("City", "Vancouver"), ("AdministrativeArea", "British Columbia")], "crumb": "Vancouver and BC",
     "title": "Dental Marketing for Vancouver and BC Clinics | SSS",
     "desc": "Google Ads, local SEO and reviews for dental clinics in Vancouver and across BC. $450 a month per clinic, ad budget at cost, all done over Google Meet.",
-    "eyebrow": "Vancouver · Lower Mainland · British Columbia",
+    "eyebrow": "Vancouver, the Lower Mainland and BC",
     "h1": "Dental marketing for Vancouver and BC clinics.", "h1_em": "Remote, bilingual, and priced in public.",
     "sub": "We're based in Montreal and work with clinics across the country over Google Meet. Google Ads, your Google profile and your reviews, for $450 a month per clinic.",
     "sections": [
@@ -329,7 +329,7 @@ CALGARY = {
     "area": [("City", "Calgary"), ("AdministrativeArea", "Alberta")], "crumb": "Calgary and Alberta",
     "title": "Dental Marketing for Calgary and Alberta Clinics | SSS",
     "desc": "Google Ads, local SEO and reviews for dental clinics in Calgary, Edmonton and Alberta. $450 a month per clinic, no ad markup, everything done remotely.",
-    "eyebrow": "Calgary · Edmonton · Alberta",
+    "eyebrow": "Calgary, Edmonton and Alberta",
     "h1": "Dental marketing for Calgary and Alberta clinics.", "h1_em": "One price, on this page, for every clinic.",
     "sub": "Google Ads, your Google profile and your reviews for $450 a month per clinic. We're in Montreal, you're in Alberta, and it works over Google Meet.",
     "sections": [
@@ -379,7 +379,7 @@ MONTREAL = {
     "area": [("City", "Montreal"), ("AdministrativeArea", "Quebec")], "crumb": "Montreal and Quebec",
     "title": "Dental Marketing Agency in Montreal, English & French | SSS",
     "desc": "Montreal dental marketing agency run by two partners who work in clinics. Google Ads, local SEO and reviews in English and French, $450 a month per clinic.",
-    "eyebrow": "Montreal · Laval · South Shore · Quebec",
+    "eyebrow": "Montreal, Laval and the South Shore",
     "h1": "A dental marketing agency in Montreal,", "h1_em": "run by two people who still work in a clinic.",
     "sub": "This is home. We know how a Montreal front desk sounds: a call in French, the next one in English, and a question about RAMQ in between.",
     "sections": [

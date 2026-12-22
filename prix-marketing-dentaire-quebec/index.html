@@ -228,11 +228,11 @@ footer :focus-visible,.demo-cta :focus-visible{outline-color:var(--paper)}
 .container{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .label{font-family:var(--body);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
-.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 18px;transition:top .2s var(--ease)}
+.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 20px;transition:top .2s var(--ease)}
 .skip-link:focus{top:8px}
 
 /* NAV (as on the homepage) */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;padding:18px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);border-bottom:1px solid transparent;padding:20px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
 nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-inner{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .nav-logo{display:flex;align-items:center;height:30px;line-height:1}
@@ -240,14 +240,14 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .nav-links a{font-size:15px;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-links a:hover{color:var(--ink);border-bottom-color:var(--tan)}
-.nav-right{display:flex;align-items:center;gap:22px}
+.nav-right{display:flex;align-items:center;gap:24px}
 .nav-lang-link{font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2);padding:8px 4px;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-lang-link:hover{color:var(--ink);border-bottom-color:var(--tan)}
 
 /* BUTTONS (as on the homepage) */
 .cta-nav,.cta-primary{font-family:var(--body);font-weight:500;line-height:1.2;color:var(--paper);background:var(--forest);display:inline-flex;align-items:center;gap:12px;transition:background-color .25s var(--ease)}
-.cta-nav{font-size:14px;padding:11px 18px;white-space:nowrap}
-.cta-primary{font-size:16px;padding:17px 26px}
+.cta-nav{font-size:14px;padding:12px 20px;white-space:nowrap}
+.cta-primary{font-size:16px;padding:16px 28px}
 .cta-nav:hover,.cta-primary:hover{background:var(--ink)}
 .cta-arrow{display:inline-block;transition:transform .25s var(--ease)}
 .cta-primary:hover .cta-arrow{transform:translateX(4px)}
@@ -266,7 +266,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .section--surface-a{background:var(--surface-a)}
 .section--surface-b{background:var(--surface-b)}
 .section-rule{position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.section-head{display:flex;align-items:center;gap:14px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
 .section-head .num{color:var(--tan-deep);font-variant-numeric:tabular-nums}
 .section-head .sep{width:24px;height:1px;background:var(--tan);display:inline-block}
 .section-title{font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,56px);line-height:1.05;letter-spacing:-0.02em;color:var(--ink);max-width:16em;margin-bottom:24px;text-wrap:balance}
@@ -274,7 +274,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 
 /* CRITERIA */
 .criteria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tan)}
-.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
 .criteria-cell + .criteria-cell{padding-left:28px;border-left:1px solid var(--rule-soft)}
 .criteria-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
 .criteria-value{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
@@ -302,7 +302,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FAQ */
 .faq{border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';font-family:var(--body);font-size:22px;line-height:1;color:var(--tan-deep);flex-shrink:0;transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -311,7 +311,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FOOTER (as on the homepage: the forest anchor) */
 footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--rule-on-forest)}
-.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:18px}
+.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:20px}
 .footer-brand-mark img{display:block;height:100%;width:auto;filter:brightness(0) invert(1);opacity:0.94}
 .footer-brand-tag{font-family:var(--display);font-size:20px;line-height:1.3;color:var(--paper);max-width:16em}
 .footer-col-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan);margin-bottom:16px}
@@ -329,14 +329,14 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 @media(max-width:1024px){
   .nav-links{display:none}
   .criteria-grid{grid-template-columns:1fr}
-  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 26px;border-left:none}
+  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 28px;border-left:none}
   .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
   .footer-grid > div:first-child{grid-column:1 / -1}
 }
 @media(max-width:760px){
   :root{--gutter:22px}
   body{font-size:16px}
-  .nav-inner{gap:14px}
+  .nav-inner{gap:16px}
   .nav-right{gap:12px}
   .nav-logo{height:24px}
   .demo-cta{flex-direction:column;align-items:flex-start}
@@ -347,7 +347,7 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 }
 @media(max-width:380px){
   .nav-lang-link{display:none}
-  .cta-nav{padding:10px 14px}
+  .cta-nav{padding:12px 16px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.001ms !important;transition-duration:0.001ms !important}
@@ -373,7 +373,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .hero h1 em{color:var(--ink-2)}
 
 /* Patient guide additions */
-.verified{margin-top:22px;font-size:14px;color:var(--ink-2)}
+.verified{margin-top:24px;font-size:14px;color:var(--ink-2)}
 .calc-note{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:44em}
 .criteria-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-after{margin-top:32px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:44em}
@@ -383,22 +383,22 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl td{font-size:17px}
 .tbl td:first-child{font-family:var(--display);font-size:19px}
 .example{margin-top:40px;max-width:880px}
-.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:14px}
+.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:16px}
 .example dl{display:grid;grid-template-columns:minmax(0,14em) 1fr;border-top:1px solid var(--rule)}
 .example dt,.example dd{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .example dt{color:var(--ink-2)}
 .cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 10px}
-.cov-col li{padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
+.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 12px}
+.cov-col li{padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan);counter-reset:s}
 .step{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
-.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:10px}
-.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:10px}
+.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:12px}
+.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:12px}
 .step p{font-size:16px;line-height:1.6;color:var(--ink-2)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
 .stat{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
 .stat-n{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:lining-nums tabular-nums}
-.stat-l{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.stat-l{display:block;margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .text-link{border-bottom:1px solid var(--tan);padding-bottom:2px;transition:border-color .2s var(--ease)}
 .text-link:hover{border-bottom-color:var(--ink)}
 .sources{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
@@ -432,14 +432,14 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl--num td:not(:first-child),.tbl--num th:not(:first-child){white-space:nowrap}
 .tbl td:last-child,.tbl th:last-child{padding-right:0}
 .prose p{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:40em}
-.prose p + p{margin-top:18px}
-.src{margin-top:18px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
+.prose p + p{margin-top:20px}
+.src{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
 .src a,.prose a,.sec-after a,.section-lede a,.hero-sub a{border-bottom:1px solid var(--tan);padding-bottom:1px}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:36px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
 .hero-note{font-size:14px;color:var(--ink-2)}
 .hero h1 em{text-wrap:balance}
 .related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.related a{display:block;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.related a{display:block;padding:24px 0 24px;border-bottom:1px solid var(--rule)}
 .related strong{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25}
 .related span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .related a:hover{border-bottom-color:var(--ink)}
@@ -468,7 +468,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
   .tbl-wrap tr{padding:20px 0;border-bottom:1px solid var(--rule)}
   .tbl-wrap td{padding:0;border:none}
   .tbl-wrap td:first-child{font-size:19px;margin-bottom:8px}
-  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:5px 0}
+  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:5px 0}
   .tbl-wrap td::before{content:attr(data-label);font-size:14px;line-height:1.5;color:var(--ink-2)}
   .tbl-wrap td:first-child::before{content:none}
 }
@@ -501,7 +501,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
       <p class="eyebrow label fade-in d1">Guide de prix, 2026</p>
       <h1 class="fade-in d2">Combien coûte le marketing dentaire au Québec et au Canada ?</h1>
       <p class="hero-sub fade-in d3">Peu d&#x27;agences publient leur prix. Voici ce qu&#x27;on propose d&#x27;habitude aux cliniques, ce qui se cache derrière le chiffre, et ce que nous facturons.</p>
-      <div class="hero-actions fade-in d3"><a href="/#contact" class="cta-primary">Réserver une démo<span class="cta-arrow" aria-hidden="true">&#8594;</span></a><span class="hero-note">30 minutes sur Google Meet, sans engagement.</span></div>
+      <div class="hero-actions fade-in d3"><a href="/#contact" class="cta-primary">Réserver une démo</a><span class="hero-note">30 minutes sur Google Meet, sans engagement.</span></div>
     </div>
   </div>
 </header>
@@ -509,8 +509,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="reponse" aria-labelledby="reponse-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>La réponse courte</span></div>
-    <h2 class="section-title fade-in d1" id="reponse-t">D&#x27;habitude de 1 500 $ à 3 000 $ par mois ou plus, avant les annonces.</h2>
+    <h2 class="section-title fade-in d1" id="reponse-t">D&#x27;habitude de 1 500 $ à 3 000 $ par mois ou plus, avant les annonces</h2>
     <div class="prose fade-in"><p>C&#x27;est la fourchette qu&#x27;on propose couramment à une clinique canadienne pour un forfait complet. Le budget Google s&#x27;ajoute, et souvent la mise en service aussi.</p><p>Les prix affichés sont rares. Une comparaison de 20 agences dentaires de Toronto, en 2026, n&#x27;en a trouvé que deux qui publient un prix de départ : 2 000 $ et 5 000 $ par mois. Un autre guide du secteur situe le SEO dentaire, à lui seul, entre 750 $ et 5 000 $ par mois.</p><p>SSS facture 450 $ par mois par clinique, plus 500 $ une seule fois pour la mise en service. Le budget Google est le vôtre, facturé au coût.</p></div>
     <p class="src fade-in">Sources, en anglais : <a href="https://www.webtonic.io/blog/best-dental-marketing-agencies-toronto" target="_blank" rel="noopener">Web Tonic, agences dentaires de Toronto</a> (une agence qui compare ses concurrentes) et <a href="https://www.designrush.com/agency/search-engine-optimization/trends/dental-seo-cost" target="_blank" rel="noopener">DesignRush, coût du SEO dentaire</a>.</p>
   </div>
@@ -519,8 +518,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="modeles" aria-labelledby="modeles-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Les modèles de prix</span></div>
-    <h2 class="section-title fade-in d1" id="modeles-t">Quatre façons de facturer une clinique dentaire.</h2>
+    <h2 class="section-title fade-in d1" id="modeles-t">Quatre façons de facturer une clinique dentaire</h2>
     <div class="tbl-wrap"><table class="tbl tbl--wide fade-in"><thead><tr><th scope="col">Modèle</th><th scope="col">Comment ça marche</th><th scope="col">Ce qu&#x27;il faut surveiller</th></tr></thead><tbody><tr><td>Forfait mensuel</td><td data-label="Comment ça marche"><span>Un prix pour un ensemble : annonces, SEO, réseaux sociaux, contenu</span></td><td data-label="Ce qu&#x27;il faut surveiller"><span>Demandez ce que coûterait le même forfait sans les réseaux sociaux. Souvent, le prix ne bouge pas.</span></td></tr><tr><td>Pourcentage du budget</td><td data-label="Comment ça marche"><span>Les frais montent avec votre budget Google</span></td><td data-label="Ce qu&#x27;il faut surveiller"><span>L&#x27;agence gagne plus quand vous dépensez plus, que les fauteuils se remplissent ou non.</span></td></tr><tr><td>Paiement par demande ou par patient</td><td data-label="Comment ça marche"><span>Vous payez chaque appel ou chaque réservation</span></td><td data-label="Ce qu&#x27;il faut surveiller"><span>Qui décide de ce qui compte comme une demande ? En Ontario, partager ses honoraires selon la clientèle obtenue va contre les lignes directrices du RCDSO.</span></td></tr><tr><td>Prix fixe</td><td data-label="Comment ça marche"><span>Le même montant chaque mois, budget à part</span></td><td data-label="Ce qu&#x27;il faut surveiller"><span>Vérifiez ce qui est inclus et demandez à voir la facture de Google.</span></td></tr></tbody></table></div>
     <p class="src fade-in">Sur le partage d&#x27;honoraires : <a href="https://www.rcdso.org/standards-guidelines-resources/standards-guidelines-advisories/advertising-guidelines" target="_blank" rel="noopener">lignes directrices du RCDSO, en anglais</a>.</p>
   </div>
@@ -529,8 +527,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="caches" aria-labelledby="caches-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Les frais cachés</span></div>
-    <h2 class="section-title fade-in d1" id="caches-t">Quatre lignes qu&#x27;on ne mentionne pas au premier appel.</h2>
+    <h2 class="section-title fade-in d1" id="caches-t">Quatre lignes qu&#x27;on ne mentionne pas au premier appel</h2>
     <div class="criteria-grid criteria-grid--4 fade-in"><div class="criteria-cell"><div class="criteria-label">Majoration</div><h3 class="criteria-value">Une partie du budget ne va pas aux annonces</h3><p class="criteria-note">Vous approuvez 2 000 $ pour Google. Combien Google a-t-il reçu ? Si la facture dit « média » sans relevé de Google, posez la question.</p></div><div class="criteria-cell"><div class="criteria-label">Contrat de 12 mois</div><h3 class="criteria-value">Engagé avant d&#x27;avoir vu un résultat</h3><p class="criteria-note">Si ça ne marche pas au quatrième mois, il en reste huit à payer. Demandez la clause de sortie par écrit.</p></div><div class="criteria-cell"><div class="criteria-label">Réseaux sociaux</div><h3 class="criteria-value">Des publications d&#x27;où personne ne réserve</h3><p class="criteria-note">Des conseils sur la soie dentaire remplissent un rapport. Demandez combien de rendez-vous en sont venus au dernier trimestre.</p></div><div class="criteria-cell"><div class="criteria-label">Mise en service et extras</div><h3 class="criteria-value">Pages, suivi, lignes d&#x27;appel</h3><p class="criteria-note">Chacun peut avoir sa propre facture. Demandez le total de la première année.</p></div></div>
   </div>
 </section>
@@ -538,8 +535,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="comparaison" aria-labelledby="comparaison-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Côte à côte</span></div>
-    <h2 class="section-title fade-in d1" id="comparaison-t">Un forfait complet courant et le forfait SSS.</h2>
+    <h2 class="section-title fade-in d1" id="comparaison-t">Un forfait complet courant et le forfait SSS</h2>
     <div class="tbl-wrap"><table class="tbl tbl--wide fade-in"><thead><tr><th scope="col"></th><th scope="col">Forfait complet courant</th><th scope="col">SSS</th></tr></thead><tbody><tr><td>Frais mensuels</td><td data-label="Forfait complet courant"><span>De 1 500 $ à 3 000 $ ou plus</span></td><td data-label="SSS"><span>450 $ par clinique</span></td></tr><tr><td>Mise en service</td><td data-label="Forfait complet courant"><span>Variable, souvent sur demande</span></td><td data-label="SSS"><span>500 $, une seule fois</span></td></tr><tr><td>Budget Google</td><td data-label="Forfait complet courant"><span>En sus, parfois majoré</span></td><td data-label="SSS"><span>En sus, facturé au coût</span></td></tr><tr><td>Premier engagement</td><td data-label="Forfait complet courant"><span>Souvent 12 mois</span></td><td data-label="SSS"><span>3 mois, puis 30 jours de préavis</span></td></tr><tr><td>Réseaux sociaux et vidéo</td><td data-label="Forfait complet courant"><span>Souvent inclus</span></td><td data-label="SSS"><span>Non. Nous ne faisons pas de TikTok</span></td></tr><tr><td>Google Ads, fiche, avis</td><td data-label="Forfait complet courant"><span>D&#x27;habitude</span></td><td data-label="SSS"><span>Oui</span></td></tr><tr><td>Calculateur RCSD</td><td data-label="Forfait complet courant"><span>Rare</span></td><td data-label="SSS"><span>Oui, à vos honoraires</span></td></tr><tr><td>Prix publié</td><td data-label="Forfait complet courant"><span>Rare</span></td><td data-label="SSS"><span><a href="/tarifs/">Oui</a></span></td></tr></tbody></table></div>
     <p class="sec-after fade-in">« Courant » décrit ce qu&#x27;on propose d&#x27;habitude aux cliniques. Certaines agences font mieux sur une ligne ou une autre : demandez chaque réponse par écrit.</p>
   </div>
@@ -548,8 +544,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="annee" aria-labelledby="annee-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>La première année</span></div>
-    <h2 class="section-title fade-in d1" id="annee-t">Ce que douze mois représentent, avant le budget publicitaire.</h2>
+    <h2 class="section-title fade-in d1" id="annee-t">Ce que douze mois représentent, avant le budget publicitaire</h2>
     <div class="tbl-wrap"><table class="tbl tbl--num fade-in"><thead><tr><th scope="col">Forfait</th><th scope="col">Calcul</th><th scope="col">Première année</th></tr></thead><tbody><tr><td>SSS, une clinique</td><td data-label="Calcul"><span>450 $ × 12 + 500 $</span></td><td data-label="Première année"><span>5 900 $</span></td></tr><tr><td>Forfait à 1 500 $</td><td data-label="Calcul"><span>1 500 $ × 12</span></td><td data-label="Première année"><span>18 000 $</span></td></tr><tr><td>Forfait à 3 000 $</td><td data-label="Calcul"><span>3 000 $ × 12</span></td><td data-label="Première année"><span>36 000 $</span></td></tr></tbody></table></div>
     <p class="sec-after fade-in">Il n&#x27;y a pas de magie dans l&#x27;écart. Nous ne filmons pas et nous ne publions pas sur les réseaux. Le forfait, c&#x27;est six services, <a href="/tarifs/">tous décrits dans nos tarifs</a>. Si vous avez besoin du reste, un forfait complet peut valoir son prix.</p>
   </div>
@@ -558,7 +553,6 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="budget" aria-labelledby="budget-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Votre budget publicitaire</span></div>
     <h2 class="section-title fade-in d1" id="budget-t">Combien donner à Google ?</h2>
     <div class="prose fade-in"><p>Il n&#x27;existe pas de chiffre honnête pour tout le pays. Le prix d&#x27;un clic dépend de votre ville, du traitement et du nombre de cliniques qui veulent la même recherche.</p><p>Partez de vos fauteuils. Combien de plages libres avez-vous par semaine ? Que vaut un nouveau patient pour votre clinique sur un an ? Combien d&#x27;appels votre réception transforme-t-elle en rendez-vous ? Avec ces trois réponses, un budget se raisonne. Sans elles, on devine.</p><p>Nous le faisons avec vous pendant l&#x27;audit de 30 minutes. Si personne ne répond au téléphone, nous vous dirons de régler ça avant de donner un dollar à Google.</p></div>
   </div>
@@ -567,8 +561,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="questions" aria-labelledby="questions-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Avant de signer</span></div>
-    <h2 class="section-title fade-in d1" id="questions-t">Huit questions à poser à toute agence, la nôtre comprise.</h2>
+    <h2 class="section-title fade-in d1" id="questions-t">Huit questions à poser à toute agence, la nôtre comprise</h2>
     <div class="cov-grid cov-grid--3 fade-in"><div class="cov-col"><h3>Argent</h3><ul><li>Combien aurai-je payé après 12 mois, tout compris ?</li><li>Ajoutez-vous quelque chose à mon budget Google ?</li><li>Puis-je voir la facture de Google ?</li></ul></div><div class="cov-col"><h3>Liberté</h3><ul><li>Combien de temps dure le premier engagement ?</li><li>Quel préavis pour partir ?</li><li>Qu&#x27;est-ce que je garde si je pars ?</li></ul></div><div class="cov-col"><h3>Résultats</h3><ul><li>Combien de rendez-vous sont venus de chaque canal ?</li><li>Qui travaille sur mon compte, et cette personne a-t-elle déjà travaillé en clinique ?</li></ul></div></div>
   </div>
 </section>
@@ -576,8 +569,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="non" aria-labelledby="non-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Franchement</span></div>
-    <h2 class="section-title fade-in d1" id="non-t">Quand SSS n&#x27;est pas le bon choix.</h2>
+    <h2 class="section-title fade-in d1" id="non-t">Quand SSS n&#x27;est pas le bon choix</h2>
     <div class="prose fade-in"><p>Vous voulez de la vidéo, Instagram et un calendrier de contenu. Nous n&#x27;en faisons pas.</p><p>Vous voulez une seule chose, par exemple quelqu&#x27;un pour publier sur votre fiche Google. Il existe des forfaits à service unique sous les 450 $.</p><p>Vous voulez une image de marque complète et un grand site. Nous refaisons des sites pour environ 1 000 $, en ajout au forfait, et un studio spécialisé ira plus loin.</p></div>
   </div>
 </section>
@@ -585,8 +577,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Questions</span></div>
-    <h2 class="section-title fade-in d1" id="faqTitle">Vos questions sur les prix.</h2>
+    <h2 class="section-title fade-in d1" id="faqTitle">Vos questions sur les prix</h2>
     <div class="faq fade-in d2">
 <details><summary>Combien coûte le marketing dentaire par mois au Québec ?</summary><div class="faq-a">Les forfaits complets se situent couramment entre 1 500 $ et 3 000 $ par mois ou plus, avant le budget publicitaire. SSS facture 450 $ par mois par clinique, plus 500 $ une seule fois, avec le budget Google au coût.</div></details>
 <details><summary>Quel pourcentage du chiffre d&#x27;affaires consacrer au marketing ?</summary><div class="faq-a">On lit toutes sortes de pourcentages en ligne, rarement avec une source. Partez plutôt du nombre de plages à remplir et de ce que vaut un nouveau patient pour votre clinique.</div></details>
@@ -597,7 +588,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
     </div>
     <div class="demo-cta demo-cta--in fade-in">
       <p>Obtenez le total de votre première année, en un appel.</p>
-      <a href="/#contact" class="cta-primary">Réserver une démo<span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a href="/#contact" class="cta-primary">Réserver une démo</a>
     </div>
   </div>
 </section>
@@ -605,8 +596,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="more" aria-labelledby="moreTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>À lire aussi</span></div>
-    <h2 class="section-title fade-in d1" id="moreTitle">La suite.</h2>
+    <h2 class="section-title fade-in d1" id="moreTitle">La suite</h2>
     <div class="related fade-in"><a href="/tarifs/"><strong>Nos tarifs</strong><span>Le forfait, les ajouts et le calculateur seul.</span></a><a href="/google-ads-dentistes/"><strong>Google Ads pour dentistes</strong><span>Ce que le budget publicitaire achète.</span></a><a href="/rcsd/"><strong>Calculateur RCSD gratuit</strong><span>Le seul produit offert sans le forfait.</span></a></div>
   </div>
 </section>

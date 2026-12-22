@@ -269,11 +269,11 @@ footer :focus-visible,.demo-cta :focus-visible{outline-color:var(--paper)}
 .container{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .label{font-family:var(--body);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
-.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 18px;transition:top .2s var(--ease)}
+.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 20px;transition:top .2s var(--ease)}
 .skip-link:focus{top:8px}
 
 /* NAV (as on the homepage) */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;padding:18px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);border-bottom:1px solid transparent;padding:20px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
 nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-inner{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .nav-logo{display:flex;align-items:center;height:30px;line-height:1}
@@ -281,14 +281,14 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .nav-links a{font-size:15px;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-links a:hover{color:var(--ink);border-bottom-color:var(--tan)}
-.nav-right{display:flex;align-items:center;gap:22px}
+.nav-right{display:flex;align-items:center;gap:24px}
 .nav-lang-link{font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2);padding:8px 4px;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-lang-link:hover{color:var(--ink);border-bottom-color:var(--tan)}
 
 /* BUTTONS (as on the homepage) */
 .cta-nav,.cta-primary{font-family:var(--body);font-weight:500;line-height:1.2;color:var(--paper);background:var(--forest);display:inline-flex;align-items:center;gap:12px;transition:background-color .25s var(--ease)}
-.cta-nav{font-size:14px;padding:11px 18px;white-space:nowrap}
-.cta-primary{font-size:16px;padding:17px 26px}
+.cta-nav{font-size:14px;padding:12px 20px;white-space:nowrap}
+.cta-primary{font-size:16px;padding:16px 28px}
 .cta-nav:hover,.cta-primary:hover{background:var(--ink)}
 .cta-arrow{display:inline-block;transition:transform .25s var(--ease)}
 .cta-primary:hover .cta-arrow{transform:translateX(4px)}
@@ -307,7 +307,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .section--surface-a{background:var(--surface-a)}
 .section--surface-b{background:var(--surface-b)}
 .section-rule{position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.section-head{display:flex;align-items:center;gap:14px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
 .section-head .num{color:var(--tan-deep);font-variant-numeric:tabular-nums}
 .section-head .sep{width:24px;height:1px;background:var(--tan);display:inline-block}
 .section-title{font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,56px);line-height:1.05;letter-spacing:-0.02em;color:var(--ink);max-width:16em;margin-bottom:24px;text-wrap:balance}
@@ -315,7 +315,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 
 /* CRITERIA */
 .criteria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tan)}
-.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
 .criteria-cell + .criteria-cell{padding-left:28px;border-left:1px solid var(--rule-soft)}
 .criteria-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
 .criteria-value{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
@@ -343,7 +343,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FAQ */
 .faq{border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';font-family:var(--body);font-size:22px;line-height:1;color:var(--tan-deep);flex-shrink:0;transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -352,7 +352,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FOOTER (as on the homepage: the forest anchor) */
 footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--rule-on-forest)}
-.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:18px}
+.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:20px}
 .footer-brand-mark img{display:block;height:100%;width:auto;filter:brightness(0) invert(1);opacity:0.94}
 .footer-brand-tag{font-family:var(--display);font-size:20px;line-height:1.3;color:var(--paper);max-width:16em}
 .footer-col-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan);margin-bottom:16px}
@@ -370,14 +370,14 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 @media(max-width:1024px){
   .nav-links{display:none}
   .criteria-grid{grid-template-columns:1fr}
-  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 26px;border-left:none}
+  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 28px;border-left:none}
   .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
   .footer-grid > div:first-child{grid-column:1 / -1}
 }
 @media(max-width:760px){
   :root{--gutter:22px}
   body{font-size:16px}
-  .nav-inner{gap:14px}
+  .nav-inner{gap:16px}
   .nav-right{gap:12px}
   .nav-logo{height:24px}
   .demo-cta{flex-direction:column;align-items:flex-start}
@@ -388,7 +388,7 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 }
 @media(max-width:380px){
   .nav-lang-link{display:none}
-  .cta-nav{padding:10px 14px}
+  .cta-nav{padding:12px 16px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.001ms !important;transition-duration:0.001ms !important}
@@ -414,7 +414,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .hero h1 em{color:var(--ink-2)}
 
 /* Patient guide additions */
-.verified{margin-top:22px;font-size:14px;color:var(--ink-2)}
+.verified{margin-top:24px;font-size:14px;color:var(--ink-2)}
 .calc-note{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:44em}
 .criteria-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-after{margin-top:32px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:44em}
@@ -424,22 +424,22 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl td{font-size:17px}
 .tbl td:first-child{font-family:var(--display);font-size:19px}
 .example{margin-top:40px;max-width:880px}
-.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:14px}
+.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:16px}
 .example dl{display:grid;grid-template-columns:minmax(0,14em) 1fr;border-top:1px solid var(--rule)}
 .example dt,.example dd{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .example dt{color:var(--ink-2)}
 .cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 10px}
-.cov-col li{padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
+.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 12px}
+.cov-col li{padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan);counter-reset:s}
 .step{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
-.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:10px}
-.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:10px}
+.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:12px}
+.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:12px}
 .step p{font-size:16px;line-height:1.6;color:var(--ink-2)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
 .stat{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
 .stat-n{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:lining-nums tabular-nums}
-.stat-l{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.stat-l{display:block;margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .text-link{border-bottom:1px solid var(--tan);padding-bottom:2px;transition:border-color .2s var(--ease)}
 .text-link:hover{border-bottom-color:var(--ink)}
 .sources{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
@@ -473,14 +473,14 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl--num td:not(:first-child),.tbl--num th:not(:first-child){white-space:nowrap}
 .tbl td:last-child,.tbl th:last-child{padding-right:0}
 .prose p{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:40em}
-.prose p + p{margin-top:18px}
-.src{margin-top:18px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
+.prose p + p{margin-top:20px}
+.src{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
 .src a,.prose a,.sec-after a,.section-lede a,.hero-sub a{border-bottom:1px solid var(--tan);padding-bottom:1px}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:36px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
 .hero-note{font-size:14px;color:var(--ink-2)}
 .hero h1 em{text-wrap:balance}
 .related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.related a{display:block;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.related a{display:block;padding:24px 0 24px;border-bottom:1px solid var(--rule)}
 .related strong{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25}
 .related span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .related a:hover{border-bottom-color:var(--ink)}
@@ -509,7 +509,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
   .tbl-wrap tr{padding:20px 0;border-bottom:1px solid var(--rule)}
   .tbl-wrap td{padding:0;border:none}
   .tbl-wrap td:first-child{font-size:19px;margin-bottom:8px}
-  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:5px 0}
+  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:5px 0}
   .tbl-wrap td::before{content:attr(data-label);font-size:14px;line-height:1.5;color:var(--ink-2)}
   .tbl-wrap td:first-child::before{content:none}
 }
@@ -539,8 +539,8 @@ html[data-theme="blue"] footer{background:var(--navy)}
   <div class="container">
     <div class="hero-left">
       <p class="crumbs fade-in"><a href="/">SSS</a><span aria-hidden="true">/</span><span aria-current="page">Calculateur RCSD</span></p>
-      <p class="eyebrow label fade-in d1">Régime canadien de soins dentaires · 2026-2027</p>
-      <h1 class="fade-in d2">Calculateur RCSD : vérifiez votre admissibilité et votre quote-part en 60 secondes.</h1>
+      <p class="eyebrow label fade-in d1">Régime canadien de soins dentaires, 2026-2027</p>
+      <h1 class="fade-in d2">Calculateur RCSD : vérifiez votre admissibilité et votre quote-part en 60 secondes</h1>
       <p class="hero-sub fade-in d3">Quatre questions fondées sur les règles fédérales, puis une estimation de votre part pour une visite type. Sans compte, sans courriel.</p>
       <p class="verified fade-in d3">Règles vérifiées sur canada.ca le 18 novembre 2026.</p>
     </div>
@@ -550,7 +550,6 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="calculator" aria-labelledby="calcTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Vérification gratuite</span></div>
     <h2 class="calc-title fade-in d1" id="calcTitle">Êtes-vous admissible, et combien paierez-vous ?</h2>
     <div class="quiz-wrap fade-in d2">
       <cdcp-calculator data-lang="fr" data-province="QC" data-primary-color="#1B3B36" data-clinic-name="un dentiste RCSD près de chez vous" data-booking-url="https://www.sunlife.ca/sl/cdcp/fr/member/provider-search/"></cdcp-calculator>
@@ -562,13 +561,12 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="cliniques" aria-labelledby="cliniques-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Pour les cliniques dentaires</span></div>
-    <h2 class="section-title fade-in d1" id="cliniques-t">Un calculateur RCSD pour le site de votre clinique dentaire.</h2>
+    <h2 class="section-title fade-in d1" id="cliniques-t">Un calculateur RCSD pour le site de votre clinique dentaire</h2>
     <p class="section-lede fade-in d2">C&#x27;est le même outil que ci-dessus, au nom de votre clinique. Le patient sait s&#x27;il est admissible et ce qu&#x27;il paiera avant d&#x27;appeler votre réception.</p>
     <div class="criteria-grid criteria-grid--4 fade-in"><div class="criteria-cell"><div class="criteria-label">Prix</div><h3 class="criteria-value">Gratuit</h3><p class="criteria-note">Aucuns frais d&#x27;installation, aucun abonnement. Le badge « Propulsé par SSS » reste affiché sous l&#x27;outil.</p></div><div class="criteria-cell"><div class="criteria-label">Installation</div><h3 class="criteria-value">Un appel de 30 minutes</h3><p class="criteria-note">Avec le propriétaire ou le gestionnaire. WordPress, Squarespace, Wix, Webflow, Shopify ou site sur mesure.</p></div><div class="criteria-cell"><div class="criteria-label">À vos couleurs</div><h3 class="criteria-value">Votre nom, votre bouton</h3><p class="criteria-note">Le bouton du résultat mène à votre page de prise de rendez-vous. Votre numéro peut s&#x27;y ajouter.</p></div><div class="criteria-cell"><div class="criteria-label">Langues</div><h3 class="criteria-value">Français et anglais</h3><p class="criteria-note">L&#x27;estimation suit la province de la clinique et son guide tarifaire 2026.</p></div></div>
     <div class="demo-cta demo-cta--in fade-in">
       <p>Mettez ce calculateur RCSD sur le site de votre clinique.</p>
-      <a href="/rcsd/" class="cta-primary">Voir la version pour cliniques<span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a href="/rcsd/" class="cta-primary">Voir la version pour cliniques</a>
     </div>
   </div>
 </section>
@@ -576,8 +574,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="admissibilite" aria-labelledby="admissibilite-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Qui est admissible</span></div>
-    <h2 class="section-title fade-in d1" id="admissibilite-t">Quatre conditions, toutes requises.</h2>
+    <h2 class="section-title fade-in d1" id="admissibilite-t">Quatre conditions, toutes requises</h2>
     <p class="section-lede fade-in d2">Ce sont les conditions fédérales publiées sur canada.ca. Votre conjoint·e ou conjoint·e de fait doit aussi remplir celles qui touchent l&#x27;impôt.</p>
     <div class="criteria-grid criteria-grid--4 fade-in"><div class="criteria-cell"><div class="criteria-label">Aucune assurance dentaire</div><h3 class="criteria-value">Aucun accès à une couverture privée</h3><p class="criteria-note">Ni par l&#x27;emploi, ni par un régime de retraite, ni par le régime d&#x27;un membre de la famille, ni par un compte de gestion santé. Y avoir accès suffit, même sans l&#x27;utiliser.</p></div><div class="criteria-cell"><div class="criteria-label">Revenu</div><h3 class="criteria-value">Moins de 90 000 $</h3><p class="criteria-note">Revenu familial net rajusté : ligne 23600 pour vous et votre conjoint·e, rajustée pour la PUGE et le REEI.</p></div><div class="criteria-cell"><div class="criteria-label">Impôts</div><h3 class="criteria-value">Déclaration de l&#x27;an dernier produite</h3><p class="criteria-note">Pour vous, et pour votre conjoint·e ou conjoint·e de fait, le cas échéant.</p></div><div class="criteria-cell"><div class="criteria-label">Résidence</div><h3 class="criteria-value">Résident canadien aux fins de l&#x27;impôt</h3><p class="criteria-note">S&#x27;applique aussi à votre conjoint·e ou conjoint·e de fait.</p></div></div>
     <p class="sec-after fade-in">Une couverture par un programme provincial, comme la RAMQ, ne vous rend pas inadmissible. Les régimes se coordonnent pour que rien ne soit payé deux fois.</p>
@@ -587,8 +584,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="quote-part" aria-labelledby="quote-part-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Ce que vous payez</span></div>
-    <h2 class="section-title fade-in d1" id="quote-part-t">Votre part dépend du revenu familial.</h2>
+    <h2 class="section-title fade-in d1" id="quote-part-t">Votre part dépend du revenu familial</h2>
     <p class="section-lede fade-in d2">Le RCSD paie un pourcentage de ses propres tarifs établis pour chaque soin couvert. Le reste est votre quote-part.</p>
     <table class="tbl fade-in"><thead><tr><th scope="col">Revenu familial net rajusté</th><th scope="col">Le RCSD paie</th><th scope="col">Votre quote-part</th></tr></thead><tbody><tr><td>Moins de 70 000 $</td><td>100 %</td><td>0 %</td></tr><tr><td>De 70 000 $ à 79 999 $</td><td>60 %</td><td>40 %</td></tr><tr><td>De 80 000 $ à 89 999 $</td><td>40 %</td><td>60 %</td></tr><tr><td>90 000 $ ou plus</td><td>Non admissible</td><td>Plein tarif</td></tr></tbody></table>
     <div class="example fade-in"><h3>L&#x27;exemple de canada.ca : un soin dont le tarif RCSD est de 134 $</h3><dl><dt>Moins de 70 000 $</dt><dd>Le RCSD paie 134 $. Vous payez 0 $.</dd><dt>De 70 000 $ à 79 999 $</dt><dd>Le RCSD paie 80,40 $. Vous payez 53,60 $.</dd><dt>De 80 000 $ à 89 999 $</dt><dd>Le RCSD paie 53,60 $. Vous payez 80,40 $.</dd></dl></div>
@@ -599,8 +595,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="couverture" aria-labelledby="couverture-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Ce qui est couvert</span></div>
-    <h2 class="section-title fade-in d1" id="couverture-t">La plupart des soins courants sont couverts, certains avec une autorisation préalable.</h2>
+    <h2 class="section-title fade-in d1" id="couverture-t">La plupart des soins courants sont couverts, certains avec une autorisation préalable</h2>
     <p class="section-lede fade-in d2">Les soins couverts, tels que canada.ca les énumère. Ceux marqués * exigent une autorisation préalable : votre dentiste la demande au RCSD avant le traitement, et toutes les demandes ne sont pas acceptées.</p>
     <div class="cov-grid cov-grid--4 fade-in"><div class="cov-col"><h3>Prévention</h3><ul><li>Examens, y compris d&#x27;urgence</li><li>Radiographies</li><li>Nettoyage (détartrage)</li><li>Fluorure</li><li>Scellants</li></ul></div><div class="cov-col"><h3>Soins de base</h3><ul><li>Obturations (plombages)</li><li>Traitements de canal (reprise*)</li><li>Nettoyage sous la gencive</li><li>Traitement des abcès</li><li>Traitement des maladies des gencives</li></ul></div><div class="cov-col"><h3>Soins majeurs</h3><ul><li>Couronnes*</li><li>Prothèses complètes</li><li>Prothèses partielles*</li><li>Réparations et regarnissages</li><li>Extractions et chirurgie buccale</li></ul></div><div class="cov-col"><h3>Sédation</h3><ul><li>Protoxyde d&#x27;azote et sédation orale</li><li>Sédation consciente*</li><li>Anesthésie générale*</li></ul></div></div>
     <p class="sec-after fade-in">Les services d&#x27;orthodontie, comme les broches, ne sont pas offerts par le RCSD pour le moment. Les implants, le blanchiment et les facettes ne figurent pas parmi les soins couverts.</p>
@@ -610,8 +605,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="ramq" aria-labelledby="ramq-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Au Québec</span></div>
-    <h2 class="section-title fade-in d1" id="ramq-t">La RAMQ paie d&#x27;abord ce qu&#x27;elle couvre, et le RCSD peut couvrir le reste.</h2>
+    <h2 class="section-title fade-in d1" id="ramq-t">La RAMQ paie d&#x27;abord ce qu&#x27;elle couvre, et le RCSD peut couvrir le reste</h2>
     <p class="section-lede fade-in d2">Pour les enfants de moins de 10 ans et les prestataires d&#x27;une aide financière avec carnet de réclamation, le dentiste facture la RAMQ pour les services qu&#x27;elle couvre. Le RCSD ne paie pas ces services-là. Pour les soins couverts par le RCSD que la RAMQ ne couvre pas, la clinique peut réclamer au RCSD si le patient y est admissible.</p>
     <table class="tbl fade-in"><thead><tr><th scope="col">Enfant de moins de 10 ans</th><th scope="col">Qui paie</th></tr></thead><tbody><tr><td>Examen annuel ou d&#x27;urgence, radiographies</td><td>RAMQ</td></tr><tr><td>Plombages, extractions, traitements de canal</td><td>RAMQ</td></tr><tr><td>Nettoyage (détartrage), fluorure, scellants</td><td>RCSD, si l&#x27;enfant est admissible</td></tr><tr><td>Orthodontie (broches)</td><td>Ni l&#x27;un ni l&#x27;autre</td></tr></tbody></table>
     <p class="sec-after fade-in">La RAMQ couvre aussi plusieurs chirurgies buccales en milieu hospitalier, pour toute personne qui présente une carte d&#x27;assurance maladie valide.</p>
@@ -621,8 +615,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="renouvellement" aria-labelledby="renouvellement-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Demande et renouvellement</span></div>
-    <h2 class="section-title fade-in d1" id="renouvellement-t">La couverture va du 1er juillet au 30 juin et ne se renouvelle pas toute seule.</h2>
+    <h2 class="section-title fade-in d1" id="renouvellement-t">La couverture va du 1er juillet au 30 juin et ne se renouvelle pas toute seule</h2>
     <div class="steps steps--3 fade-in"><div class="step"><h3>Faire la demande</h3><p>Les demandes pour la période 2026-2027 sont ouvertes. En ligne sur canada.ca, ou par téléphone au 1‑833‑537‑4342.</p></div><div class="step"><h3>Attendre la date de début</h3><p>Une fois la demande acceptée, vous obtenez une date de début de couverture. Réservez après cette date : les soins reçus avant ne sont pas couverts. La Sun Life traite les réclamations du RCSD pour le gouvernement.</p></div><div class="step"><h3>Renouveler chaque printemps</h3><p>En 2026, le renouvellement a eu lieu du 15 avril au 1er juin. Les membres qui n&#x27;ont pas renouvelé ont perdu leur couverture le 30 juin et peuvent refaire une demande, avec une période sans couverture.</p></div></div>
     <p class="sec-after fade-in">Les soins reçus pendant une période sans couverture ne sont pas remboursés par la suite.</p>
   </div>
@@ -631,8 +624,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="chiffres" aria-labelledby="chiffres-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>En chiffres</span></div>
-    <h2 class="section-title fade-in d1" id="chiffres-t">Le RCSD en 2026-2027, au 30 novembre 2026.</h2>
+    <h2 class="section-title fade-in d1" id="chiffres-t">Le RCSD en 2026-2027, au 30 novembre 2026</h2>
     <div class="stats stats--4 fade-in"><div class="stat"><span class="stat-n">1 477 469</span><span class="stat-l">personnes inscrites au Québec</span></div><div class="stat"><span class="stat-n">543 525</span><span class="stat-l">d&#x27;entre elles ont déjà eu une réclamation approuvée</span></div><div class="stat"><span class="stat-n">5 886</span><span class="stat-l">fournisseurs de soins participants au Québec</span></div><div class="stat"><span class="stat-n">5 350 103</span><span class="stat-l">personnes inscrites au Canada</span></div></div>
     <p class="sec-after fade-in">Source : statistiques sur les demandes au Régime canadien de soins dentaires, canada.ca, mises à jour chaque semaine.</p>
   </div>
@@ -641,8 +633,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Questions</span></div>
-    <h2 class="section-title fade-in d1" id="faqTitle">Ce qu&#x27;on demande le plus sur le RCSD.</h2>
+    <h2 class="section-title fade-in d1" id="faqTitle">Ce qu&#x27;on demande le plus sur le RCSD</h2>
     <div class="faq fade-in d2">
 <details><summary>Le Régime canadien de soins dentaires est-il gratuit ?</summary><div class="faq-a">La demande et le renouvellement sont gratuits. Les soins sont entièrement couverts au tarif du RCSD seulement si votre revenu familial net rajusté est de moins de 70 000 $. De 70 000 $ à 89 999 $, vous payez une quote-part de 40 % ou de 60 %, et tout écart entre les honoraires de la clinique et le tarif du RCSD reste à votre charge.</div></details>
 <details><summary>Qui est admissible au RCSD ?</summary><div class="faq-a">Les résidents canadiens aux fins de l&#x27;impôt qui n&#x27;ont accès à aucune assurance dentaire privée, dont le revenu familial net rajusté est de moins de 90 000 $ et qui ont produit leur déclaration de revenus de l&#x27;an dernier, ainsi que leur conjoint·e.</div></details>

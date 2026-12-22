@@ -251,11 +251,11 @@ footer :focus-visible,.demo-cta :focus-visible{outline-color:var(--paper)}
 .container{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .label{font-family:var(--body);font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
-.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 18px;transition:top .2s var(--ease)}
+.skip-link{position:absolute;top:-100px;left:8px;z-index:200;background:var(--ink);color:var(--paper);font-size:14px;padding:12px 20px;transition:top .2s var(--ease)}
 .skip-link:focus{top:8px}
 
 /* NAV (as on the homepage) */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;padding:18px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(254,250,224,0.94);border-bottom:1px solid transparent;padding:20px 0;transition:padding .3s var(--ease),border-color .3s var(--ease)}
 nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-inner{max-width:calc(var(--container) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .nav-logo{display:flex;align-items:center;height:30px;line-height:1}
@@ -263,14 +263,14 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .nav-links{display:flex;align-items:center;gap:32px;margin-left:auto}
 .nav-links a{font-size:15px;color:var(--ink-2);padding:6px 0;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-links a:hover{color:var(--ink);border-bottom-color:var(--tan)}
-.nav-right{display:flex;align-items:center;gap:22px}
+.nav-right{display:flex;align-items:center;gap:24px}
 .nav-lang-link{font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2);padding:8px 4px;border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
 .nav-lang-link:hover{color:var(--ink);border-bottom-color:var(--tan)}
 
 /* BUTTONS (as on the homepage) */
 .cta-nav,.cta-primary{font-family:var(--body);font-weight:500;line-height:1.2;color:var(--paper);background:var(--forest);display:inline-flex;align-items:center;gap:12px;transition:background-color .25s var(--ease)}
-.cta-nav{font-size:14px;padding:11px 18px;white-space:nowrap}
-.cta-primary{font-size:16px;padding:17px 26px}
+.cta-nav{font-size:14px;padding:12px 20px;white-space:nowrap}
+.cta-primary{font-size:16px;padding:16px 28px}
 .cta-nav:hover,.cta-primary:hover{background:var(--ink)}
 .cta-arrow{display:inline-block;transition:transform .25s var(--ease)}
 .cta-primary:hover .cta-arrow{transform:translateX(4px)}
@@ -289,7 +289,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 .section--surface-a{background:var(--surface-a)}
 .section--surface-b{background:var(--surface-b)}
 .section-rule{position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule)}
-.section-head{display:flex;align-items:center;gap:14px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:40px;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink)}
 .section-head .num{color:var(--tan-deep);font-variant-numeric:tabular-nums}
 .section-head .sep{width:24px;height:1px;background:var(--tan);display:inline-block}
 .section-title{font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,56px);line-height:1.05;letter-spacing:-0.02em;color:var(--ink);max-width:16em;margin-bottom:24px;text-wrap:balance}
@@ -297,7 +297,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 
 /* CRITERIA */
 .criteria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tan)}
-.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.criteria-cell{padding:28px 28px 32px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
 .criteria-cell + .criteria-cell{padding-left:28px;border-left:1px solid var(--rule-soft)}
 .criteria-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep)}
 .criteria-value{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
@@ -325,7 +325,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FAQ */
 .faq{border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;min-height:44px;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.8vw,22px);line-height:1.3;letter-spacing:-0.008em;color:var(--ink)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';font-family:var(--body);font-size:22px;line-height:1;color:var(--tan-deep);flex-shrink:0;transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
@@ -334,7 +334,7 @@ nav.scrolled{padding:12px 0;border-bottom-color:var(--rule)}
 /* FOOTER (as on the homepage: the forest anchor) */
 footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--rule-on-forest)}
-.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:18px}
+.footer-brand-mark{display:block;height:52px;line-height:1;margin-bottom:20px}
 .footer-brand-mark img{display:block;height:100%;width:auto;filter:brightness(0) invert(1);opacity:0.94}
 .footer-brand-tag{font-family:var(--display);font-size:20px;line-height:1.3;color:var(--paper);max-width:16em}
 .footer-col-label{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan);margin-bottom:16px}
@@ -352,14 +352,14 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 @media(max-width:1024px){
   .nav-links{display:none}
   .criteria-grid{grid-template-columns:1fr}
-  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 26px;border-left:none}
+  .criteria-cell,.criteria-cell + .criteria-cell{padding:24px 0 28px;border-left:none}
   .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
   .footer-grid > div:first-child{grid-column:1 / -1}
 }
 @media(max-width:760px){
   :root{--gutter:22px}
   body{font-size:16px}
-  .nav-inner{gap:14px}
+  .nav-inner{gap:16px}
   .nav-right{gap:12px}
   .nav-logo{height:24px}
   .demo-cta{flex-direction:column;align-items:flex-start}
@@ -370,7 +370,7 @@ footer{background:var(--forest);color:var(--paper);padding:72px 0 44px}
 }
 @media(max-width:380px){
   .nav-lang-link{display:none}
-  .cta-nav{padding:10px 14px}
+  .cta-nav{padding:12px 16px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.001ms !important;transition-duration:0.001ms !important}
@@ -396,7 +396,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .hero h1 em{color:var(--ink-2)}
 
 /* Patient guide additions */
-.verified{margin-top:22px;font-size:14px;color:var(--ink-2)}
+.verified{margin-top:24px;font-size:14px;color:var(--ink-2)}
 .calc-note{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:44em}
 .criteria-grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sec-after{margin-top:32px;font-size:16px;line-height:1.6;color:var(--ink-2);max-width:44em}
@@ -406,22 +406,22 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl td{font-size:17px}
 .tbl td:first-child{font-family:var(--display);font-size:19px}
 .example{margin-top:40px;max-width:880px}
-.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:14px}
+.example h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:16px}
 .example dl{display:grid;grid-template-columns:minmax(0,14em) 1fr;border-top:1px solid var(--rule)}
 .example dt,.example dd{padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .example dt{color:var(--ink-2)}
 .cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 10px}
-.cov-col li{padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
+.cov-col h3{font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--tan-deep);padding:20px 0 12px}
+.cov-col li{padding:12px 0;border-bottom:1px solid var(--rule-soft);font-size:16px;line-height:1.45}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan);counter-reset:s}
 .step{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
-.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:10px}
-.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:10px}
+.step h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;margin-bottom:12px}
+.step h3::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--body);font-size:12px;letter-spacing:0.16em;color:var(--tan-deep);margin-bottom:12px}
 .step p{font-size:16px;line-height:1.6;color:var(--ink-2)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
 .stat{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
 .stat-n{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:lining-nums tabular-nums}
-.stat-l{display:block;margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.stat-l{display:block;margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .text-link{border-bottom:1px solid var(--tan);padding-bottom:2px;transition:border-color .2s var(--ease)}
 .text-link:hover{border-bottom-color:var(--ink)}
 .sources{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
@@ -455,14 +455,14 @@ html[data-theme="blue"] footer{background:var(--navy)}
 .tbl--num td:not(:first-child),.tbl--num th:not(:first-child){white-space:nowrap}
 .tbl td:last-child,.tbl th:last-child{padding-right:0}
 .prose p{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:40em}
-.prose p + p{margin-top:18px}
-.src{margin-top:18px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
+.prose p + p{margin-top:20px}
+.src{margin-top:20px;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:48em}
 .src a,.prose a,.sec-after a,.section-lede a,.hero-sub a{border-bottom:1px solid var(--tan);padding-bottom:1px}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:36px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
 .hero-note{font-size:14px;color:var(--ink-2)}
 .hero h1 em{text-wrap:balance}
 .related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--tan)}
-.related a{display:block;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.related a{display:block;padding:24px 0 24px;border-bottom:1px solid var(--rule)}
 .related strong{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25}
 .related span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 .related a:hover{border-bottom-color:var(--ink)}
@@ -491,7 +491,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
   .tbl-wrap tr{padding:20px 0;border-bottom:1px solid var(--rule)}
   .tbl-wrap td{padding:0;border:none}
   .tbl-wrap td:first-child{font-size:19px;margin-bottom:8px}
-  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:5px 0}
+  .tbl-wrap td:not(:first-child){display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:5px 0}
   .tbl-wrap td::before{content:attr(data-label);font-size:14px;line-height:1.5;color:var(--ink-2)}
   .tbl-wrap td:first-child::before{content:none}
 }
@@ -522,9 +522,9 @@ html[data-theme="blue"] footer{background:var(--navy)}
     <div class="hero-left">
       <p class="crumbs fade-in"><a href="/">SSS</a><span aria-hidden="true">/</span><span aria-current="page">SEO local pour dentistes</span></p>
       <p class="eyebrow label fade-in d1">SEO local dentaire, au Québec et au Canada</p>
-      <h1 class="fade-in d2">SEO local pour dentistes :<br><em>votre fiche Google, vos avis, votre place sur la carte.</em></h1>
+      <h1 class="fade-in d2">SEO local pour dentistes :<br><em>votre fiche Google, vos avis, votre place sur la carte</em></h1>
       <p class="hero-sub fade-in d3">Avant d&#x27;appeler, un patient compare trois cliniques sur Google Maps. Nous tenons votre fiche à jour, répondons à chaque avis et aidons votre réception à en obtenir de nouveaux.</p>
-      <div class="hero-actions fade-in d3"><a href="/#contact" class="cta-primary">Réserver une démo<span class="cta-arrow" aria-hidden="true">&#8594;</span></a><span class="hero-note">30 minutes sur Google Meet, sans engagement.</span></div>
+      <div class="hero-actions fade-in d3"><a href="/#contact" class="cta-primary">Réserver une démo</a><span class="hero-note">30 minutes sur Google Meet, sans engagement.</span></div>
     </div>
   </div>
 </header>
@@ -532,7 +532,6 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="classement" aria-labelledby="classement-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Comment la carte fonctionne</span></div>
     <h2 class="section-title fade-in d1" id="classement-t">Google nomme trois facteurs. Vous pouvez agir sur deux.</h2>
     <p class="section-lede fade-in d2">C&#x27;est l&#x27;explication de Google lui-même. Si on vous vend un quatrième facteur secret, on vous vend quelque chose.</p>
     <div class="criteria-grid criteria-grid--3 fade-in"><div class="criteria-cell"><div class="criteria-label">Pertinence</div><h3 class="criteria-value">Votre fiche répond-elle à la recherche ?</h3><p class="criteria-note">Catégories, services, heures, description. Une fiche incomplète perd des recherches qu&#x27;elle devrait gagner. Nous commençons par là.</p></div><div class="criteria-cell"><div class="criteria-label">Distance</div><h3 class="criteria-value">Où se trouve le patient ?</h3><p class="criteria-note">Personne ne peut déplacer votre clinique. Nous ne vous promettrons pas un quartier à l&#x27;autre bout de la ville.</p></div><div class="criteria-cell"><div class="criteria-label">Notoriété</div><h3 class="criteria-value">La clinique est-elle connue ?</h3><p class="criteria-note">Les avis comptent ici : leur nombre et leur note. C&#x27;est la partie que votre réception peut changer, un patient à la fois.</p></div></div>
@@ -544,8 +543,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="travail" aria-labelledby="travail-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Chaque mois</span></div>
-    <h2 class="section-title fade-in d1" id="travail-t">Ce que nous faisons sur votre fiche Google.</h2>
+    <h2 class="section-title fade-in d1" id="travail-t">Ce que nous faisons sur votre fiche Google</h2>
     <div class="cov-grid cov-grid--4 fade-in"><div class="cov-col"><h3>Fiche</h3><ul><li>Montée ou nettoyée, puis tenue à jour</li><li>Services et heures vérifiés</li><li>Publications régulières</li></ul></div><div class="cov-col"><h3>Recherches</h3><ul><li>Étude des mots-clés de votre secteur</li><li>Position sur Google Maps</li><li>Ce que font les cliniques voisines</li></ul></div><div class="cov-col"><h3>Avis</h3><ul><li>Chaque avis est lu</li><li>Une réponse écrite à chacun</li><li>Une alerte quand un mauvais avis arrive</li></ul></div><div class="cov-col"><h3>Rapport</h3><ul><li>Visites, demandes, clics de réservation</li><li>Une ligne pour le SEO local, à part des annonces</li><li>Un bilan des chiffres chaque mois</li></ul></div></div>
   </div>
 </section>
@@ -553,8 +551,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="nfc" aria-labelledby="nfc-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>La plaquette à avis</span></div>
-    <h2 class="section-title fade-in d1" id="nfc-t">Un avis se gagne à la réception, avant que le patient parte.</h2>
+    <h2 class="section-title fade-in d1" id="nfc-t">Un avis se gagne à la réception, avant que le patient parte</h2>
     <p class="section-lede fade-in d2">Chaque clinique au forfait reçoit une plaquette NFC. Elle se place là où les patients paient.</p>
     <div class="steps steps--3 fade-in"><div class="step"><h3>Le patient approche son téléphone</h3><p>Sans application, sans code QR à viser, sans courriel à ouvrir plus tard.</p></div><div class="step"><h3>Votre page d&#x27;avis s&#x27;ouvre</h3><p>Votre fiche Google, prête à recevoir des étoiles et quelques mots.</p></div><div class="step"><h3>Nous répondons</h3><p>Par écrit, dans la langue du patient, en français ou en anglais.</p></div></div>
     <p class="sec-after fade-in">Demandez à tous les patients, pas seulement aux plus contents, et n&#x27;échangez jamais un avis contre un cadeau. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=fr" target="_blank" rel="noopener">Google interdit les deux</a>.</p>
@@ -565,8 +562,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="reponses" aria-labelledby="reponses-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Répondre sans risque</span></div>
-    <h2 class="section-title fade-in d1" id="reponses-t">Une réponse à un avis peut trahir le secret professionnel.</h2>
+    <h2 class="section-title fade-in d1" id="reponses-t">Une réponse à un avis peut trahir le secret professionnel</h2>
     <p class="section-lede fade-in d2">Si votre réponse confirme que la personne a été traitée chez vous, vous venez de divulguer un renseignement privé. Ces avis sont inventés, pour montrer la méthode.</p>
     <div class="tbl-wrap"><table class="tbl tbl--wide fade-in"><thead><tr><th scope="col">L&#x27;avis dit</th><th scope="col">Une réponse qui en dit trop</th><th scope="col">Comment nous l&#x27;écririons</th></tr></thead><tbody><tr><td>« Nettoyage rapide, hygiéniste adorable. »</td><td data-label="Une réponse qui en dit trop"><span>« Contents que votre nettoyage de mardi se soit bien passé ! »</span></td><td data-label="Comment nous l&#x27;écririons"><span>« Merci pour ces bons mots. Nous les transmettons à l&#x27;équipe. »</span></td></tr><tr><td>« J&#x27;ai attendu 40 minutes. »</td><td data-label="Une réponse qui en dit trop"><span>« Vous étiez en retard à votre rendez-vous. »</span></td><td data-label="Comment nous l&#x27;écririons"><span>« Nous sommes désolés de lire cela. Appelez la clinique et demandez la personne responsable, pour que nous puissions regarder. »</span></td></tr><tr><td>« On m&#x27;a surfacturé une couronne. »</td><td data-label="Une réponse qui en dit trop"><span>« Votre régime couvrait seulement 60 %. »</span></td><td data-label="Comment nous l&#x27;écririons"><span>« Nous ne pouvons pas parler ici des soins ou de la facture de qui que ce soit. Appelez-nous, nous voulons regarder cela avec vous. »</span></td></tr></tbody></table></div>
   </div>
@@ -575,7 +571,6 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="quebec" aria-labelledby="quebec-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Au Québec</span></div>
     <h2 class="section-title fade-in d1" id="quebec-t">Vos avis restent sur Google. Nous ne les copions pas ailleurs.</h2>
     <div class="prose fade-in"><p>Le Code de déontologie des dentistes interdit d&#x27;utiliser un témoignage d&#x27;appui dans la publicité ou dans une intervention publique. Recopier un avis cinq étoiles sur votre site ou dans une annonce, c&#x27;est s&#x27;exposer à une plainte.</p><p>Nous vous aidons à recevoir des avis sur Google et nous y répondons. Pour un usage ailleurs, demandez d&#x27;abord à l&#x27;Ordre des dentistes du Québec.</p></div>
     <p class="src fade-in">Source : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/rc/D-3,%20r.%204" target="_blank" rel="noopener">Code de déontologie des dentistes, art. 3.09.10</a>.</p>
@@ -585,8 +580,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="limites" aria-labelledby="limites-t">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Franchement</span></div>
-    <h2 class="section-title fade-in d1" id="limites-t">Ce que le SEO local ne peut pas faire.</h2>
+    <h2 class="section-title fade-in d1" id="limites-t">Ce que le SEO local ne peut pas faire</h2>
     <div class="prose fade-in"><p>Il ne garantit pas la première place. Personne ne peut le faire, et Google le dit.</p><p>Il n&#x27;efface pas un mauvais avis. Nous pouvons signaler celui qui enfreint les règles, et Google tranche. Les autres demandent une réponse calme, et des avis plus récents.</p><p>Il est plus lent que les annonces. Si le téléphone doit sonner ce mois-ci, <a href="/google-ads-dentistes/">Google Ads</a> s&#x27;en charge. Les deux sont dans le même forfait à 450 $ : vous n&#x27;avez pas à choisir.</p></div>
   </div>
 </section>
@@ -594,8 +588,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--surface-b" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>Questions</span></div>
-    <h2 class="section-title fade-in d1" id="faqTitle">Ce que les dentistes demandent sur le SEO local.</h2>
+    <h2 class="section-title fade-in d1" id="faqTitle">Ce que les dentistes demandent sur le SEO local</h2>
     <div class="faq fade-in d2">
 <details><summary>Qu&#x27;est-ce que le SEO local pour une clinique dentaire ?</summary><div class="faq-a">C&#x27;est le travail qui aide votre clinique à apparaître quand quelqu&#x27;un cherche un dentiste près de chez lui, surtout sur Google Maps. Il repose sur votre fiche d&#x27;établissement Google et sur vos avis.</div></details>
 <details><summary>Combien de temps faut-il pour voir un effet ?</summary><div class="faq-a">Corriger une fiche incomplète prend quelques jours. Monter sur la carte prend plus de temps, et dépend de vos concurrents, de la distance et de vos avis. Nous en rendons compte chaque mois.</div></details>
@@ -606,7 +599,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
     </div>
     <div class="demo-cta demo-cta--in fade-in">
       <p>Voyez de quoi votre clinique a l&#x27;air sur Google Maps aujourd&#x27;hui.</p>
-      <a href="/#contact" class="cta-primary">Réserver une démo<span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a href="/#contact" class="cta-primary">Réserver une démo</a>
     </div>
   </div>
 </section>
@@ -614,8 +607,7 @@ html[data-theme="blue"] footer{background:var(--navy)}
 <section class="section section--paper" id="more" aria-labelledby="moreTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>À lire aussi</span></div>
-    <h2 class="section-title fade-in d1" id="moreTitle">La suite.</h2>
+    <h2 class="section-title fade-in d1" id="moreTitle">La suite</h2>
     <div class="related fade-in"><a href="/google-ads-dentistes/"><strong>Google Ads pour dentistes</strong><span>Pour les recherches de ce soir.</span></a><a href="/seo-multi-succursales-dentaire/"><strong>Groupes de cliniques</strong><span>Une fiche par succursale, et quoi faire des doublons.</span></a><a href="/rcsd/"><strong>Calculateur RCSD gratuit</strong><span>Il répond à « suis-je couvert ? » sur votre site, avant l&#x27;appel.</span></a></div>
   </div>
 </section>

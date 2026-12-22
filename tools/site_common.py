@@ -266,7 +266,12 @@ UI = {
            "legal": "© 2026 SSS Marketing. Tous droits réservés. Prix en dollars canadiens, avant taxes. Mesure d'audience anonyme, sans témoins.",
            "loc": "Montréal, QC", "sources": "Sources", "hero_note": "30 minutes sur Google Meet, sans engagement.", "related": "À lire aussi"},
 }
-ARROW = '<span class="cta-arrow" aria-hidden="true">&#8594;</span>'
+ARROW = ""
+
+
+def heading(t):
+    """A heading of one sentence has no final period. Two sentences keep theirs."""
+    return t[:-1] if t.endswith(".") and not t.endswith("..") and not re.search(r"[.?!]\s", t[:-1]) else t
 
 
 def css():
@@ -282,8 +287,7 @@ def section_html(i, s):
 
     out = [f'<section class="section {"section--surface-b" if i % 2 else "section--paper"}" id="{s["id"]}" aria-labelledby="{s["id"]}-t">',
            '  <div class="section-rule"></div>\n  <div class="container">',
-           f'    <div class="section-head fade-in"><span>{esc(s["label"])}</span></div>',
-           f'    <h2 class="section-title fade-in d1" id="{s["id"]}-t">{esc(s["title"])}</h2>']
+           f'    <h2 class="section-title fade-in d1" id="{s["id"]}-t">{esc(heading(s["title"]))}</h2>']
     if s.get("lede"):
         out.append(f'    <p class="section-lede fade-in d2">{rich(s["lede"])}</p>')
     if "widget" in s:
@@ -316,7 +320,7 @@ def section_html(i, s):
     if s.get("link"):
         href, txt, *lg = s["link"]
         hl = f' hreflang="{lg[0]}"' if lg else ""
-        out.append(f'    <p class="sec-after fade-in"><a class="text-link" href="{href}"{hl}>{esc(txt)} &#8594;</a></p>')
+        out.append(f'    <p class="sec-after fade-in"><a class="text-link" href="{href}"{hl}>{esc(txt)}</a></p>')
     if s.get("cta"):
         out.append(cta_html(*s["cta"]))
     if s.get("src"):
@@ -355,7 +359,7 @@ def shell(c):
         for i, (n, p) in enumerate(c["crumbs"]))
     book_h, book_t = u["book"]
     nav_h, nav_t = c.get("nav_cta", u["book"])
-    em = f'<br><em>{esc(c["h1_em"])}</em>' if c.get("h1_em") else ""
+    em = f'<br><em>{esc(c["h1_em"] if c["h1"].endswith(".") else heading(c["h1_em"]))}</em>' if c.get("h1_em") else ""
     actions = ""
     if c.get("hero_cta"):
         h, t = c["hero_cta"]
@@ -425,7 +429,7 @@ def shell(c):
     <div class="hero-left">
       <p class="crumbs fade-in">{crumbs}</p>
       <p class="eyebrow label fade-in d1">{esc(c['eyebrow'])}</p>
-      <h1 class="fade-in d2">{esc(c['h1'])}{em}</h1>
+      <h1 class="fade-in d2">{esc(c['h1'] if em else heading(c['h1'])).replace("co-pay", '<span class="nb">co-pay</span>')}{em}</h1>
       <p class="hero-sub fade-in d3">{rich(c['sub'])}</p>{verified}{actions}
     </div>
   </div>

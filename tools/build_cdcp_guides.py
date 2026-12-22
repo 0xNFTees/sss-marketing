@@ -8,7 +8,7 @@ Facts come from canada.ca and RAMQ; the dates and figures are in FACTS below.
 Re-run after editing:  python3 tools/build_cdcp_guides.py
 The page shell, footer and CSS are shared with the other pages (site_common.py, page.css).
 """
-from site_common import (SITE, french, breadcrumbs, esc, faq_html, faqpage, org_ref, section_html, shell, webapp, webpage, website,
+from site_common import (SITE, heading, french, breadcrumbs, esc, faq_html, faqpage, org_ref, section_html, shell, webapp, webpage, website,
                          widget_html, write)
 
 FACTS = {
@@ -29,7 +29,7 @@ EN = {
     "nav": [("/en/#services", "Method"), ("/en/pricing/", "Pricing"), ("/en/cdcp-calculator-for-clinics/", "For clinics")],
     "nav_cta": ("/en/cdcp-calculator-for-clinics/", "For dental clinics"),
     "crumbs": [("SSS", "/en/"), ("CDCP calculator", "/cdcp-calculator/")],
-    "eyebrow": "Canadian Dental Care Plan · 2026–27",
+    "eyebrow": "Canadian Dental Care Plan, 2026–27",
     "h1": "CDCP calculator: check your eligibility and co-pay in 60 seconds.",
     "sub": "Four questions based on the federal rules, then an estimate of your share for a typical visit. No account, no email.",
     "verified": "Rules checked against canada.ca on November 18, 2026.",
@@ -117,7 +117,7 @@ FR = {
     "nav": [("/#services", "Méthode"), ("/tarifs/", "Tarifs"), ("/rcsd/", "Pour les cliniques")],
     "nav_cta": ("/rcsd/", "Pour les cliniques dentaires"),
     "crumbs": [("SSS", "/"), ("Calculateur RCSD", "/calculateur-rcsd/")],
-    "eyebrow": "Régime canadien de soins dentaires · 2026-2027",
+    "eyebrow": "Régime canadien de soins dentaires, 2026-2027",
     "h1": "Calculateur RCSD : vérifiez votre admissibilité et votre quote-part en 60 secondes.",
     "sub": "Quatre questions fondées sur les règles fédérales, puis une estimation de votre part pour une visite type. Sans compte, sans courriel.",
     "verified": "Règles vérifiées sur canada.ca le 18 novembre 2026.",
@@ -224,8 +224,7 @@ def build(c):
     calc = f"""<section class="section section--surface-b" id="calculator" aria-labelledby="calcTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>{esc(c['calc_kicker'])}</span></div>
-    <h2 class="calc-title fade-in d1" id="calcTitle">{esc(c['calc_title'])}</h2>
+    <h2 class="calc-title fade-in d1" id="calcTitle">{esc(heading(c['calc_title']))}</h2>
 {widget_html(w)}
   </div>
 </section>"""
@@ -235,8 +234,7 @@ def build(c):
     faq = f"""<section class="section {tone}" id="faq" aria-labelledby="faqTitle">
   <div class="section-rule"></div>
   <div class="container">
-    <div class="section-head fade-in"><span>{esc(c['faq_label'])}</span></div>
-    <h2 class="section-title fade-in d1" id="faqTitle">{esc(c['faq_title'])}</h2>
+    <h2 class="section-title fade-in d1" id="faqTitle">{esc(heading(c['faq_title']))}</h2>
     <div class="faq fade-in d2">
 {faq_html(c['faq'])}
     </div>
